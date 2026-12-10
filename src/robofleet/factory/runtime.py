@@ -26,6 +26,8 @@ from pathlib import Path
 from ..coordinator import Coordinator
 from ..model import ModelClient, ModelError
 from .assistant import DEFAULT_ASSISTANT, AssistantMixin
+from .credits import CreditsMixin
+from .episodes import EpisodeStore
 from .catalog import MACHINE_CATALOG, PREFIX, accepted_extensions, machine_label
 from .machines import (DRIVERS, MACHINE_TYPES, Machine, MachineError, SimulatedPrinter, SimulatedStation, build_machine,
                        is_live, machine_stage)
@@ -45,7 +47,7 @@ MAX_DOCUMENT_BYTES = 25 * 1024 * 1024
 HISTORY_S = 3600
 
 
-class Factory(AssistantMixin):
+class Factory(AssistantMixin, CreditsMixin):
     """Holds the live state of one factory and runs its decisions.
 
     Args:
@@ -110,6 +112,8 @@ class Factory(AssistantMixin):
         self._run_stepping = threading.Lock()
         if self.data_dir:
             self._load_registry()
+        self._init_credits()
+        self.episodes = EpisodeStore(self.data_dir)
 
     # ------------------------------------------------------------------ helpers
 
@@ -175,6 +179,12 @@ class Factory(AssistantMixin):
             if task is None or task["robot_id"] != robot_id:
                 raise KeyError(f"{task_id} is not assigned to {robot_id}")
             task.update(status="done" if ok else "failed", finished=time.time(), note=note)
+            cost = self.charge_task(robot_id, task_id)
+            robot = self.robots.get(robot_id)
+            if robot is not None:
+                took = task["finished"] - (task.get("started") or task.get("assigned") or task["finished"])
+                episode = self.episodes.record(robot, task, took, ok, cost)
+                task["episode_id"] = episode["id"]
             self._event("task", f"{robot_id} {'finished' if ok else 'FAILED'} {task_id}" + (f": {note}" if note else ""),
                         task_id=task_id, robot_id=robot_id)
             job = self.jobs.get(task.get("job_id") or "")
@@ -388,7 +398,7 @@ class Factory(AssistantMixin):
         with self.lock:
             robots = [{"id": r["id"], "zone": r["zone"], "battery": r["battery"], "status": r["status"],
                        "queued_tasks": self._active_tasks(r["id"])}
-                      for r in self.robots.values() if r["zone"] in self.site["zones"]]
+                      for r in self.robots.values() if r["zone"] in self.site["zones"] and self.can_afford(r["id"])]
             pending = [{k: t[k] for k in ("id", "type", "from_zone", "to_zone", "priority", "battery_cost")}
                        for t in self.tasks.values() if t["status"] == "pending"]
         return {"robots": robots, "pending_tasks": pending, "alerts": []}
@@ -447,6 +457,10 @@ class Factory(AssistantMixin):
                 robot = self.robots.get(rid)
                 if robot is None:
                     task["preferred_robot"] = None  # removed meanwhile: let the dispatcher choose
+                    continue
+                if not self.can_afford(rid):
+                    self._alert(f"wait:{task['id']}:{rid}:credits", f"{task['id']} is waiting for {rid}, which is out of "
+                                "inference credits. Top it up in Settings → Credits.", repeat_s=300)
                     continue
                 if robot["status"] != "idle" or self._active_tasks(rid) or robot["battery"] - task["battery_cost"] < reserve:
                     self._alert(f"wait:{task['id']}:{rid}", f"{task['id']} is waiting for {rid}, which is "
@@ -1226,7 +1240,21 @@ class Factory(AssistantMixin):
                     robot["connection"] = "simulated"
                     self._start_simulated_robot(robot["id"], robot["home_zone"] or robot["zone"], rng.randint(60, 100))
                     started.append(robot["id"])
+            if started and not self.episodes.episodes:
+                self._demo_episodes(rng)
         return started
+
+    def _demo_episodes(self, rng) -> None:
+        """A simulated fleet starts with a few recordings so the Data Collection tab has something to open."""
+        zones = list(self.site["zones"])
+        robots = list(self.robots.values())
+        now = time.time()
+        for i in range(8):
+            robot = robots[i % len(robots)]
+            a, b = rng.sample(zones, 2) if len(zones) > 1 else (zones[0], zones[0])
+            task = {"id": f"DEMO-{i + 1}", "from_zone": a, "to_zone": b, "instruction": f"Move a part from {a} to {b}"}
+            self.episodes.record(robot, task, rng.uniform(18, 42), ok=i != 5, credits=self.credit_settings["per_task"],
+                                 created=now - (8 - i) * rng.uniform(600, 1500))
 
     def stop_simulated_robots(self) -> None:
         for stop in self._agents.values():
@@ -1253,7 +1281,8 @@ class Factory(AssistantMixin):
             now = time.time()
             for info in machines:
                 self._note_machine_state(info["id"], info["state"], now)
-            robots = [dict(r, active_tasks=self._active_tasks(r["id"]),
+            credits = self.credits_view()
+            robots = [dict(r, active_tasks=self._active_tasks(r["id"]), credits=credits["robots"].get(r["id"]),
                            seen_s_ago=None if r["last_seen"] is None else round(now - r["last_seen"], 1))
                       for r in self.robots.values()]
             return {
@@ -1272,6 +1301,8 @@ class Factory(AssistantMixin):
                             "machine_types": {k: v[0] for k, v in MACHINE_TYPES.items()}, "drivers": sorted(DRIVERS),
                             "machine_catalog": MACHINE_CATALOG, "machine_prefix": PREFIX,
                             "priorities": sorted(PRIORITIES)},
+                "credits": {"settings": credits["settings"], "log": credits["log"]},
+                "episode_count": len(self.episodes.episodes),
                 "chat": list(self.chat[-150:]),
                 "products": self.products,
                 "runs": [self.run_view(r) for r in sorted(self.runs.values(), key=lambda r: r["created"], reverse=True)],

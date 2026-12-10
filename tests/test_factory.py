@@ -746,5 +746,50 @@ class ChatTest(unittest.TestCase):
         self.assertIn("factory_chat", factory.model.calls)
 
 
+class CreditsAndEpisodesTest(unittest.TestCase):
+    def _deliver(self, factory, robot="RBT-001"):
+        factory.heartbeat("RBT-001", {"zone": "Print Bay", "battery": 90})
+        factory.heartbeat("RBT-002", {"zone": "Far", "battery": 90})
+        with factory.lock:
+            task = factory._new_task("Print Bay", "Output Box", "Collect the part")
+        factory.dispatch()
+        return task
+
+    def test_task_charges_credits_and_records_an_episode(self):
+        factory = make_factory(credits={"per_task": 2, "default_balance": 10})
+        task = self._deliver(factory)
+        robot = factory.tasks[task["id"]]["robot_id"]
+        factory.heartbeat(robot, {"zone": "Print Bay", "battery": 90})
+        done = factory.complete_task(task["id"], robot, ok=True)
+        self.assertEqual(factory.credits[robot]["balance"], 8)
+        episode = factory.episodes.episodes[done["episode_id"]]
+        self.assertEqual((episode["robot"]["id"], episode["task_id"], episode["credits"]), (robot, task["id"], 2))
+        manifest = factory.episodes.manifest(episode["id"])
+        self.assertEqual(len(manifest["streams"]["q"]), len(manifest["streams"]["t_ms"]))
+        self.assertTrue(factory.episodes.audio(episode["id"]).startswith(b"RIFF"))
+
+    def test_robot_without_credits_gets_no_task_until_topped_up(self):
+        factory = make_factory(credits={"per_task": 1, "default_balance": 0})
+        task = self._deliver(factory)
+        self.assertEqual(factory.tasks[task["id"]]["status"], "pending")
+        factory.top_up("*", {"add": 5})
+        factory.dispatch()
+        self.assertEqual(factory.tasks[task["id"]]["status"], "assigned")
+        with self.assertRaises(ValueError):
+            factory.top_up("RBT-001", {"add": -3})
+        with self.assertRaises(KeyError):
+            factory.top_up("NOPE", {"add": 3})
+
+    def test_credits_and_episodes_survive_a_restart(self):
+        with tempfile.TemporaryDirectory() as d:
+            factory = make_factory(data_dir=Path(d))
+            factory.top_up("RBT-002", {"balance": 42})
+            factory.episodes.record(factory.robots["RBT-001"], None, 20)
+            again = make_factory(data_dir=Path(d))
+            self.assertEqual(again.credits["RBT-002"]["balance"], 42)
+            self.assertEqual(len(again.episodes.list()), 1)
+            self.assertEqual(again.episodes.record(again.robots["RBT-001"], None, 20)["id"], "EP-0002")
+
+
 if __name__ == "__main__":
     unittest.main()

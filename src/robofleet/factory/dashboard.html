@@ -412,6 +412,103 @@ dialog::backdrop{background:rgba(15,23,42,.35);backdrop-filter:blur(2px)}
 #toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:50;max-width:min(420px,calc(100vw - 32px))}
 .toast{padding:10px 14px;border-radius:10px;background:#fff;border:1px solid var(--line-2);border-left:3px solid var(--blue);box-shadow:0 10px 30px rgba(16,24,40,.15);font-size:12.5px}
 .toast.ok{border-left-color:var(--green)}.toast.bad{border-left-color:var(--red)}
+
+/* settings button (top right) and production start box */
+.gear-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:6px 12px;color:var(--muted);cursor:pointer;font-weight:500;font-size:13px}
+.gear-btn svg{width:17px;height:17px}
+.gear-btn:hover{color:var(--strong);border-color:#c3c8d2}
+.gear-btn.active{color:var(--accent);border-color:#bdb5fb;background:#f4f2ff}
+@media (max-width:640px){.gear-btn span{display:none}}
+.sf-start{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d9d3fb;border-radius:14px;padding:6px 6px 6px 12px}
+.sf-start:focus-within{border-color:#8b80f9;box-shadow:0 0 0 4px rgba(139,128,249,.15)}
+.sf-start input{flex:1;border:0 !important;box-shadow:none !important;font-size:14.5px;padding:8px 0;background:none}
+.sf-start .send{margin:0}
+#sf-run-reply .sf-working{margin-top:12px;border:1px solid #ece9fb}
+tr.ep-row{cursor:pointer}
+
+/* ---------- episode viewer (full screen, control-room wall) ---------- */
+.epv{--v-bg:#0e0f14;--v-surface:#171922;--v-alt:#1f2230;--v-line:#2a2e3d;--v-ink:#e8e9f0;--v-muted:#8d92a6;--v-accent:#8b80f9;--v-ok:#4cc38a;--v-warn:#f0b429;--v-bad:#f2605b;--v-info:#5aa9f8;
+  position:fixed;inset:0;z-index:60;background:var(--v-bg);color:var(--v-ink);display:flex;flex-direction:column;font-size:12.5px}
+.epv-head{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid var(--v-line);flex:none}
+.epv-head .t{font-weight:700;font-size:15px;color:#fff}.epv-head .s{color:var(--v-muted);font-size:12px}
+.epv-head .chip{border-color:var(--v-line);color:var(--v-muted)}
+.epv-x{margin-left:auto;display:flex;gap:6px}
+.epv-btn{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 9px;border-radius:8px;border:1px solid transparent;background:none;color:rgba(255,255,255,.85);cursor:pointer;font-size:14px}
+.epv-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.epv-btn.on{color:var(--v-accent)}
+.epv-grid{flex:1;min-height:0;display:grid;gap:8px;padding:8px;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
+@media (max-width:1100px){.epv-grid{grid-template-rows:none;grid-auto-rows:320px;overflow-y:auto}.epv-grid>.vp{grid-column:1/-1 !important}}
+.vp{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--v-line);border-radius:12px;background:var(--v-surface)}
+.vp.big{position:fixed;inset:12px;z-index:70;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.vp-h{display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 10px;border-bottom:1px solid var(--v-line);flex:none}
+.vp-h h3{margin:0;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.vp-h h3 b{color:var(--v-accent)}
+.vp-h h3 small{margin-left:6px;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--v-muted);font-weight:400}
+.vp-a{margin-left:auto;display:flex;align-items:center;gap:4px;flex:none}
+.vp-b{position:relative;flex:1;min-height:0}
+.vp-b.scroll{overflow:auto}
+.vp-b canvas{display:block}
+.vseg{display:flex;border:1px solid var(--v-line);background:var(--v-alt);border-radius:6px;padding:2px;font-size:10.5px;font-weight:600}
+.vseg button{border:0;background:none;color:var(--v-muted);padding:2px 7px;border-radius:4px;cursor:pointer}
+.vseg button.on{background:var(--v-accent);color:#0e0f14}
+.vseg button:disabled{opacity:.3;cursor:default}
+.vp-x{border:0;background:none;color:var(--v-muted);cursor:pointer;padding:3px 5px;border-radius:5px;font-size:13px;line-height:1}
+.vp-x:hover{background:var(--v-alt);color:#fff}
+.v-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--v-muted);text-align:center;padding:16px}
+.cam-wrap{position:absolute;inset:0;background:#000}
+.cam-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.vtab{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
+.vtab th{position:sticky;top:0;background:var(--v-surface);color:var(--v-muted);font-weight:600;font-size:10.5px;text-align:right;padding:5px 8px;border-bottom:1px solid var(--v-line)}
+.vtab td{padding:5px 8px;border-bottom:1px solid rgba(42,46,61,.6);text-align:right;color:var(--v-ink);font-size:11px;white-space:nowrap}
+.vtab th:first-child,.vtab td:first-child,.vtab th:nth-child(2),.vtab td:nth-child(2){text-align:left}
+.vtab td.n{color:var(--v-muted)}.vtab td.name{font-family:Inter,system-ui,sans-serif;font-size:11.5px}
+.vtab tbody tr:hover td{background:rgba(255,255,255,.02)}
+.rng{position:relative;height:6px;border-radius:3px;background:var(--v-alt);min-width:70px}
+.rng i{position:absolute;top:-2px;width:3px;height:10px;border-radius:2px;background:var(--v-accent)}
+.v-note{padding:6px 10px;color:var(--v-muted);font-size:10.5px;border-top:1px solid var(--v-line)}
+.ft{display:grid;grid-template-columns:34px 1fr 58px;gap:4px 8px;align-items:center;padding:10px 12px 4px;font-family:var(--mono);font-size:11px}
+.ft .bar{position:relative;height:10px;margin:0;border-radius:3px;background:var(--v-alt);overflow:hidden}
+.ft .bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--v-line)}
+.ft .bar i{position:absolute;top:0;bottom:0;border-radius:2px}
+.ft .lbl{color:var(--v-muted)}.ft .val{text-align:right}
+.pads{display:flex;gap:14px;padding:6px 12px 10px;flex-wrap:wrap;align-items:flex-start}
+.pad{display:grid;gap:2px}
+.pad .cap{font-size:10.5px;color:var(--v-muted);margin-bottom:3px}
+.pad .row{display:grid;grid-template-columns:repeat(4,30px);gap:2px}
+.pad .row span{height:22px;border-radius:3px;display:grid;place-items:center;font-family:var(--mono);font-size:9.5px}
+.grip{display:grid;gap:6px;font-size:11.5px;color:var(--v-muted);min-width:120px}
+.grip b{display:block;color:var(--v-ink);font-size:18px;font-weight:600}
+.wf{display:flex;flex-direction:column;gap:12px;padding:12px}
+.wf-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wf-f div{border:1px solid var(--v-line);background:var(--v-alt);border-radius:8px;padding:8px 10px}
+.wf-f span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--v-muted);font-weight:600}
+.wf-f b{display:block;margin-top:3px;font-size:12.5px;color:var(--v-ink)}
+.wf p{margin:0;color:var(--v-muted);line-height:1.5}
+.wf ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.wf li{display:flex;gap:9px;line-height:1.45}
+.wf li i{flex:none;width:19px;height:19px;border-radius:50%;background:rgba(139,128,249,.18);color:var(--v-accent);font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.wf li.now{color:#fff}.wf li.now i{background:var(--v-accent);color:#0e0f14}
+.wf li.done{color:var(--v-muted)}
+.wf-cap{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--v-muted);font-weight:600}
+.mic{position:absolute;inset:0;display:flex;flex-direction:column}
+.mic canvas{flex:1;min-height:0;width:100%;cursor:crosshair}
+.mic-foot{display:flex;gap:10px;align-items:center;padding:6px 10px;border-top:1px solid var(--v-line);color:var(--v-muted);font-size:11px}
+.mic-lvl{flex:1;height:6px;border-radius:3px;background:var(--v-alt);overflow:hidden}.mic-lvl i{display:block;height:100%;background:var(--v-ok)}
+.epv-bar{flex:none;border-top:1px solid var(--v-line);background:#0a0b0f;padding:8px 12px 10px}
+.scrub{position:relative;height:20px;cursor:pointer;user-select:none}
+.scrub .trk{position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.scrub .trk i{position:absolute;top:0;bottom:0;left:0}
+.scrub .ev{position:absolute;top:50%;width:2px;height:12px;transform:translate(-1px,-50%);background:rgba(255,255,255,.65)}
+.scrub .knob{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--v-accent);border:2px solid #000}
+.scrub .tip{position:absolute;top:-24px;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;font:11px var(--mono);padding:2px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap}
+.ctl .play{width:40px;height:40px;border-radius:50%;border:0;background:var(--v-accent);color:#0e0f14;cursor:pointer;font-size:16px;display:grid;place-items:center}
+.ctl .time{font-family:var(--mono);margin-left:8px;color:rgba(255,255,255,.85)}.ctl .time span{color:rgba(255,255,255,.45)}
+.ctl .r{margin-left:auto;display:flex;align-items:center;gap:4px}
+.speed-menu{position:absolute;bottom:44px;right:0;background:#1b1d27;border:1px solid var(--v-line);border-radius:10px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;z-index:5}
+.speed-menu button{border:0;background:rgba(255,255,255,.06);color:#fff;border-radius:6px;padding:5px 9px;font:12px var(--mono);cursor:pointer}
+.speed-menu button.on{background:var(--v-accent);color:#0e0f14}
+.epv-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--v-muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -427,12 +524,12 @@ dialog::backdrop{background:rgba(15,23,42,.35);backdrop-filter:blur(2px)}
     </div>
     <nav class="tabs" id="tabs">
       <button class="tab active" data-tab="production">Production</button>
-      <button class="tab" data-tab="overview">Overview</button>
-      <button class="tab" data-tab="setup">Settings</button>
-      <button class="tab" data-tab="activity">Activity<span class="count" id="count-approvals" hidden></span></button>
+      <button class="tab" data-tab="overview">Overview<span class="count" id="count-approvals" hidden></span></button>
+      <button class="tab" data-tab="data">Data Collection</button>
     </nav>
     <div class="top-right">
       <span class="chip status-pill"><span class="dot" id="live-dot"></span><span id="live-text">Connecting</span></span>
+      <button type="button" class="gear-btn tab" data-tab="setup" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
     </div>
   </div>
 </header>
@@ -467,7 +564,7 @@ dialog::backdrop{background:rgba(15,23,42,.35);backdrop-filter:blur(2px)}
     <div class="grid g-prod">
       <div class="card-xl">
         <h2>Production setup</h2>
-        <p class="lead" id="setup-lead">Set it up once, then press Run Factory.</p>
+        <p class="lead" id="setup-lead">Set it up once, then tell StarForge AI what to make.</p>
         <form id="setup-form" autocomplete="off">
           <div class="step"><div class="step-title">1. Workflow / Process (PDF)</div>
             <div class="box" id="setup-doc"></div></div>
@@ -475,8 +572,6 @@ dialog::backdrop{background:rgba(15,23,42,.35);backdrop-filter:blur(2px)}
             <div class="box split" id="setup-robots"></div></div>
           <div class="step"><div class="step-title">3. Machines</div>
             <div class="box split" id="setup-machines"></div></div>
-          <div class="step" id="setup-product-step"><div class="step-title">4. Product &amp; Target</div>
-            <div class="box stack" id="setup-product"></div></div>
           <div id="setup-actions"></div>
         </form>
       </div>
@@ -488,7 +583,7 @@ dialog::backdrop{background:rgba(15,23,42,.35);backdrop-filter:blur(2px)}
   <section class="view" id="view-setup">
     <div class="subnav" id="setup-nav">
       <button data-sub="fleet" class="on">Robots</button><button data-sub="machines">Machines</button>
-      <button data-sub="zones">Zones</button><button data-sub="documents">Documents</button>
+      <button data-sub="zones">Zones</button><button data-sub="documents">Documents</button><button data-sub="credits">Credits</button>
     </div>
     <div class="sub" id="sub-fleet">
       <div class="panel">
@@ -511,6 +606,18 @@ dialog::backdrop{background:rgba(15,23,42,.35);backdrop-filter:blur(2px)}
         <div class="table-wrap" id="zones-table"></div>
       </div>
     </div>
+    <div class="sub" id="sub-credits" hidden>
+      <div class="grid g4" id="cr-kpis"></div>
+      <div class="panel mt">
+        <div class="panel-head"><span class="panel-title">Robot inference credits</span><span class="panel-hint" id="cr-hint"></span>
+          <div class="actions"><button class="btn" data-action="credit-settings">Pricing &amp; alerts</button><button class="btn primary" data-action="top-up" data-id="*">+ Top up all robots</button></div></div>
+        <div class="table-wrap" id="credits-table"></div>
+      </div>
+      <div class="panel mt">
+        <div class="panel-head"><span class="panel-title">Credit history</span><span class="panel-hint">latest top-ups and inference charges</span></div>
+        <div class="table-wrap" id="credits-log"></div>
+      </div>
+    </div>
     <div class="sub" id="sub-documents" hidden>
       <div class="panel">
         <div class="panel-head"><span class="panel-title">Process documents</span></div>
@@ -521,22 +628,13 @@ dialog::backdrop{background:rgba(15,23,42,.35);backdrop-filter:blur(2px)}
     </div>
   </section>
 
-  <!-- ================= ACTIVITY ================= -->
-  <section class="view" id="view-activity">
-    <div class="subnav" id="activity-nav">
-      <button data-sub="updates" class="on">Updates</button><button data-sub="jobs">Jobs</button>
-    </div>
-    <div class="sub" id="sub-updates">
-      <div class="panel">
-        <div class="panel-head"><span class="panel-title">Updates</span><div class="actions filters" id="ev-filters"></div></div>
-        <div class="table-wrap" id="events-table"></div>
-      </div>
-    </div>
-    <div class="sub" id="sub-jobs" hidden>
-      <div class="grid g2">
-        <div class="panel"><div class="panel-head"><span class="panel-title">Machine jobs</span></div><div class="table-wrap" id="jobs-table"></div></div>
-        <div class="panel"><div class="panel-head"><span class="panel-title">Robot tasks</span></div><div class="table-wrap" id="tasks-table"></div></div>
-      </div>
+  <!-- ================= DATA COLLECTION ================= -->
+  <section class="view" id="view-data">
+    <div class="grid g4" id="dc-kpis"></div>
+    <div class="panel mt">
+      <div class="panel-head"><span class="panel-title">Episodes</span><span class="panel-hint">one recording per robot task · every stream on one clock</span>
+        <div class="actions"><select id="dc-robot" style="width:auto"></select><select id="dc-model" style="width:auto"></select></div></div>
+      <div class="table-wrap" id="dc-table"></div>
     </div>
   </section>
 </main>
@@ -607,7 +705,7 @@ const badge = (group, s) => { const [t, c] = LABELS[group][s] || [s, "grey"]; re
 const colorOf = (group, s) => COLORS[(LABELS[group][s] || [0, "grey"])[1]];
 
 /* ------------------------------------------------------------------ state */
-let S = null, tab = (location.hash.match(/tab=(\w+)/) || [])[1] || "production", evFilter = "all", busy = false;
+let S = null, tab = (location.hash.match(/tab=(\w+)/) || [])[1] || "production", busy = false;
 const ONLINE = new Set(["idle", "busy", "charging"]);
 
 async function refresh() {
@@ -635,14 +733,14 @@ function render() {
   renderAssistantState(); syncComposers();
   const pending = S.jobs.filter(j => j.status === "awaiting_confirmation");
   const c = $("#count-approvals"); c.hidden = !pending.length; c.textContent = pending.length;
-  ({production: renderProduction, overview: renderOverview, setup: renderSetup, activity: renderActivityTab})[tab]();
+  ({production: renderProduction, overview: renderOverview, setup: renderSetup, data: renderData})[tab]();
 }
-const TABS = ["production", "overview", "setup", "activity"];
-let setupSub = "fleet", activitySub = "updates";
+const TABS = ["production", "overview", "setup", "data"];
+let setupSub = "fleet";
 function setTab(t) {
-  if (["fleet", "machines", "documents", "zones"].includes(t)) { setupSub = t; t = "setup"; }
-  if (t === "orders") { activitySub = "jobs"; t = "activity"; }
-  if (t === "chat") t = "overview";
+  if (["fleet", "machines", "documents", "zones", "credits"].includes(t)) { setupSub = t; t = "setup"; }
+  if (t === "chat" || t === "orders") t = "overview";
+  if (t === "activity") t = "data";
   if (!TABS.includes(t)) t = "production";
   tab = t; store.set("rf.tab", t);
   syncSubnav();
@@ -915,7 +1013,7 @@ function idRange(ids) {
 function renderProduction() {
   const run = activeRun(), shown = run || S.runs[0], locked = !!run;
   $("#setup-lead").textContent = locked ? `Production run ${run.id} is ${RUN_LABEL[run.status].toLowerCase()}. Pause or stop it to change the setup.`
-                                        : "Set it up once, then press Run Factory.";
+                                        : `Set it up once, then tell ${S.factory.assistant} what to make.`;
   // 1. process document
   const docs = S.documents, doc = locked ? run.document : docs.find(d => d.id === setup.docId);
   if (changed("doc", [locked, doc && doc.id, docs.map(d => d.id), S.factory.persistent])) {
@@ -947,102 +1045,33 @@ function renderProduction() {
   $("#setup-machines").innerHTML = `<div><div class="k">Number of Machines</div><span class="num-chip">${S.machines.length}</span></div>
     <div><div class="k">Types</div><div class="v">${esc((e => e.slice(0, 3).map(([t, n]) => `${t} (${n})`).join(", ") + (e.length > 3 ? ` +${e.length - 3} more` : ""))(Object.entries(types)) || "—")}</div>
     <div class="muted" style="font-size:12.5px;margin-top:4px">${S.machines.filter(m => m.state === "busy").length} running · <button type="button" class="link" data-tab="machines">Manage machines</button></div></div>`;
-  // 4. product, target, machines and their inputs
-  setup.steps = Array.isArray(setup.steps) ? setup.steps.filter(st => S.machines.some(m => m.id === st.machine_id)) : [];
-  const steps = setup.steps;
-  const files = [...new Set(S.machines.flatMap(m => m.files))];
-  const real = steps.some(st => (S.machines.find(m => m.id === st.machine_id) || {}).live);
-  const filesSig = steps.map(st => (S.machines.find(m => m.id === st.machine_id) || {}).files);
-  if (changed("product", [locked && run.id, steps.map(st => [st.machine_id, st.type]), filesSig, Object.keys(catalog()).length])) {
-    if (locked) {
-      const rows = (run.steps && run.steps.length)
-        ? run.steps.map(st => `<b>${esc(st.label)}</b>${st.live ? ' <span class="badge s-green">live</span>' : ""}<br><span class="muted">${esc(fileLabel(st.job))}${Object.entries(st.inputs).filter(([k]) => k !== "file").map(([k, v]) => ` · ${esc(v)}`).join("")}</span>`).join("<br>")
-        : Object.entries(run.parts).map(([f, q]) => `${q}× ${esc(fileLabel(f))}`).join("<br>");
-      $("#setup-product").innerHTML = `<dl class="kv" style="margin:0"><dt>Product</dt><dd>${esc(run.name)}</dd><dt>Target</dt><dd>${run.target} unit${run.target === 1 ? "" : "s"}</dd>
-        <dt>Machines</dt><dd style="white-space:normal">${rows}</dd><dt>Machine starts</dt><dd>${run.approve_each_job ? "Approved by an operator" : "Automatic"}</dd></dl>`;
-    } else {
-      $("#setup-product").innerHTML = `
-        <div class="form-grid">
-          <label class="field"><span>Product / task name</span><input type="text" name="name" maxlength="60" list="product-list" placeholder="e.g. Rubber duck" value="${esc(setup.name || "")}">
-            <datalist id="product-list">${Object.keys(S.products || {}).map(n => `<option value="${esc(n)}">`).join("")}</datalist></label>
-          <label class="field"><span>Target quantity</span><input type="number" name="target" min="1" max="100000" value="${esc(setup.target || 1)}"></label>
-          <label class="field full"><span>Machines</span><select id="add-step">${catalogOptions("", steps.length ? "+ Add another machine…" : "+ Choose a machine…")}</select>
-            <small>Choose one or more. Only connected machines (● live) run for real; the others are simulated.</small></label>
-        </div>
-        <div class="step-cards">${steps.length ? steps.map((st, i) => stepCard(st, i)).join("")
-          : `<div class="muted" style="font-size:12.5px">${Object.keys(S.products || {}).length ? `No machines chosen. Type a product from the catalog (${esc(Object.keys(S.products).join(", "))}) to use its recipe, or add machines above.` : "Add the machines this product needs."}</div>`}</div>
-        <label class="check"><input type="checkbox" name="approve" ${(setup.approve ?? real) ? "checked" : ""}><span>Operator approves every machine start${real ? " (recommended for live machines: check the bed is clear)" : ""}</span></label>`;
-      $("#add-step").onchange = async e => {
-        const type = e.target.value; if (!type) return;
-        e.target.disabled = true;
-        try {
-          const m = await api("/api/machines/ensure", {body: {type}});
-          const inputs = {};
-          (catalog()[type].inputs || []).forEach(fd => { if (fd.default != null && fd.kind !== "file") inputs[fd.key] = fd.default; });
-          setup.steps.push({type, machine_id: m.id, inputs}); saveSetup(); sig.product = ""; await refresh();
-        } catch (err) { toast(err.message, "bad"); e.target.disabled = false; }
-      };
-      $("#setup-product").oninput = e => {
-        const f = $("#setup-form"), el = e && e.target;
-        if (el && el.dataset.step != null) {
-          const st = setup.steps[Number(el.dataset.step)];
-          if (st) { st.inputs = st.inputs || {}; st.inputs[el.dataset.key] = el.value; }
-        }
-        Object.assign(setup, {name: f.elements.name.value, target: Number(f.elements.target.value) || 1, approve: f.approve.checked});
-        saveSetup();
-      };
-      document.querySelectorAll("[data-step-upload]").forEach(inp => inp.onchange = async () => {
-        const file = inp.files[0], i = Number(inp.dataset.stepUpload), st = setup.steps[i]; inp.value = "";
-        if (!file || !st) return;
-        const label = document.querySelector(`[data-upload-status="${i}"]`);
-        try {
-          const res = await uploadMachineFile(st.machine_id, file, pct => { label.textContent = `Uploading… ${pct}%`; });
-          st.inputs.file = res.name; saveSetup(); toast(`Uploaded ${fileLabel(res.name)}`, "ok"); sig.product = ""; await refresh();
-        } catch (err) { label.textContent = ""; toast(err.message, "bad"); }
-      });
-    }
-  }
-  document.querySelectorAll("[data-state-of]").forEach(el => {
-    const m = S.machines.find(x => x.id === el.dataset.stateOf);
-    if (m) { const [t, c] = LABELS.machine[m.state] || [m.state, "grey"]; el.className = `badge s-${c}`; el.textContent = t; }
-  });
-  if (changed("actions", [locked && run.id, run && run.status])) {
+  // start: StarForge AI plans the run from a plain request ("make 2 sounding rockets")
+  if (changed("actions", [locked && run.id, run && run.status, Object.keys(S.products || {})])) {
+    const products = Object.keys(S.products || {});
+    const ideas = (products.length ? products.slice(0, 2).map((p, i) => `Make ${i + 1} ${p}${i ? "s" : ""}`) : ["Make 2 rockets"]).concat(["Print a rocket fin"]);
     $("#setup-actions").innerHTML = !locked
-      ? `<button class="btn run" id="run-btn" ${files.length || steps.length ? "" : "disabled"}>${PLAY} Run Factory</button>`
+      ? `<div class="step"><div class="step-title">Start production with ${esc(S.factory.assistant)}</div>
+          <div class="sf-start"><span class="sf-mark sm"></span><input type="text" id="sf-run-text" maxlength="300" autocomplete="off"
+            placeholder="Tell ${esc(S.factory.assistant)} what to make, e.g. make 2 ${esc((products[0] || "rockets").toLowerCase())}">
+            <button type="submit" class="send" id="sf-run-send" aria-label="Send">${SEND}</button></div>
+          <div class="chips">${ideas.map(t => `<button type="button" data-action="sf-run-idea" data-text="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+          <div id="sf-run-reply"></div></div>`
       : `<div class="run-controls">${run.status === "running"
             ? `<button type="button" class="btn" data-action="run-pause" data-id="${esc(run.id)}">Pause</button>`
             : `<button type="button" class="btn primary" data-action="run-resume" data-id="${esc(run.id)}">${PLAY} Resume</button>`}
           <button type="button" class="btn danger" data-action="run-stop" data-id="${esc(run.id)}">Stop Run</button></div>`;
   }
+  const reply = $("#sf-run-reply");
+  if (reply) {
+    const last = [...S.chat].reverse().find(m => m.role !== "user");
+    const html = chatState.sending ? `<div class="sf-working"><span class="typing"><i></i><i></i><i></i></span> ${esc(S.factory.assistant)} is planning production…</div>`
+      : last && sfRunAsked ? `<div class="sf-last mt"><div class="sf-last-label">${esc(S.factory.assistant)}</div><div class="sf-last-text">${richText(last.text)}</div></div>` : "";
+    if (reply.innerHTML !== html) reply.innerHTML = html;
+    $("#sf-run-send").disabled = chatState.sending;
+  }
   renderRunPanel(shown);
 }
 
-function stepCard(st, i) {
-  const m = S.machines.find(x => x.id === st.machine_id) || {}, cat = catalog()[st.type] || {inputs: []};
-  const field = fd => {
-    const v = (st.inputs || {})[fd.key] ?? "", attrs = `data-step="${i}" data-key="${esc(fd.key)}"`;
-    if (fd.kind === "file") {
-      const exts = fd.accept.split(",").map(x => x.trim().toLowerCase());
-      const onMachine = (m.files || []).filter(f => exts.some(x => f.toLowerCase().endsWith(x)));
-      return `<label class="field full"><span>${esc(fd.label)}${fd.required ? "" : " (optional)"}</span>
-        <div style="display:flex;gap:8px;align-items:center"><select ${attrs} style="flex:1"><option value="">${onMachine.length ? "Choose a file on the machine…" : "No files yet: upload one →"}</option>
-          ${onMachine.map(f => `<option value="${esc(f)}" ${f === v ? "selected" : ""}>${esc(f)}</option>`).join("")}</select>
-          <label class="btn sm" style="flex:none">Upload<input type="file" accept="${esc(fd.accept)}" data-step-upload="${i}" hidden></label></div>
-        <small data-upload-status="${i}">${esc(fd.accept)}</small></label>`;
-    }
-    if (fd.kind === "select")
-      return `<label class="field"><span>${esc(fd.label)}</span><select ${attrs}>${fd.options.map(o => `<option ${o === (v || fd.default) ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
-    if (fd.kind === "number")
-      return `<label class="field"><span>${esc(fd.label)}${fd.unit ? ` (${esc(fd.unit)})` : ""}</span><input type="number" step="any" ${attrs} value="${esc(v)}" ${fd.required ? "required" : ""}></label>`;
-    return `<label class="field"><span>${esc(fd.label)}</span><input type="text" ${attrs} value="${esc(v)}" placeholder="${esc(fd.placeholder || "")}" ${fd.required ? "required" : ""}></label>`;
-  };
-  return `<div class="step-card">
-    <div class="step-top"><span class="stage-pill" title="${esc(STAGE_LABEL[cat.stage] || "")}">${cat.stage || 1}</span>
-      <div style="min-width:0"><b>${esc(cat.label || st.type)}</b><div class="muted" style="font-size:12px">${esc(m.name || st.machine_id)} · ${m.live ? "live" : "simulated"}</div></div>
-      <span class="badge s-grey" data-state-of="${esc(st.machine_id)}"></span>
-      <button type="button" class="x-btn" data-action="step-remove" data-id="${i}" aria-label="Remove">×</button></div>
-    ${cat.inputs.length ? `<div class="form-grid">${cat.inputs.map(field).join("")}</div>` : '<div class="muted" style="font-size:12.5px">No inputs needed.</div>'}</div>`;
-}
 function uploadMachineFile(machineId, file, onProgress) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
@@ -1070,7 +1099,7 @@ function renderRunPanel(run) {
   if (!run) {
     $("#run-panel").innerHTML = `<div class="empty-run">${COG.replace("<svg", '<svg style="width:64px;height:64px;stroke:#c9c4f7"')}
       <div style="font-size:18px;color:var(--text);font-weight:600">No production running</div>
-      <p>Set up the task on the left and press <b>Run Factory</b>.<br>The orchestrator starts free machines, robots deliver every finished part,<br>and progress is tracked here until the target is reached.</p></div>`;
+      <p>Tell ${esc(S.factory.assistant)} what to make, e.g. <b>"make 2 rockets"</b>.<br>It plans the run, starts free machines, robots deliver every finished part,<br>and progress is tracked here until the target is reached.</p></div>`;
     return;
   }
   const now = run.finished || S.now, elapsed = now - run.created;
@@ -1117,19 +1146,14 @@ function renderRunPanel(run) {
     ${run.failures ? `<div class="muted" style="margin-top:12px;font-size:12px">${run.failures} failed job(s) were retried automatically.</div>` : ""}`;
 }
 
-async function startRun() {
-  const f = $("#setup-form"), btn = $("#run-btn");
-  const steps = (setup.steps || []).map(st => ({machine_id: st.machine_id, type: st.type, inputs: st.inputs || {}}));
-  const body = {name: f.elements.name.value.trim(), target: Number(f.elements.target.value) || 1,
-                document_id: setup.docId || null, approve_each_job: f.approve.checked};
-  if (steps.length) body.steps = steps;
-  if (!body.name) { toast("Enter the product or task name", "bad"); f.elements.name.focus(); return; }
-  btn.disabled = true; btn.innerHTML = `<span class="spin"></span> Planning production…`;
-  try {
-    const run = await api("/api/runs", {body});
-    toast(`${run.id} started: ${run.target} × ${run.name}`, "ok");
-    sig = {}; await refresh();
-  } catch (e) { toast(e.message, "bad"); btn.disabled = false; btn.innerHTML = `${PLAY} Run Factory`; }
+let sfRunAsked = false;
+async function startRunWithAssistant(text) {
+  text = (text || "").trim(); if (!text) return;
+  sfRunAsked = true;
+  const input = $("#sf-run-text"); if (input) input.value = "";
+  const ok = await postChat({text, document_id: setup.docId || null});
+  if (!ok && input) input.value = text;
+  sig = {}; renderProduction();
 }
 async function runAction(id, action) {
   try { await api(`/api/runs/${encodeURIComponent(id)}/${action}`, {body: {}}); sig = {}; await refresh(); }
@@ -1223,9 +1247,9 @@ function batteryCell(b, status, seen) {
 function renderFleet() {
   const R = S.robots;
   $("#fleet-hint").textContent = `${R.filter(r => ONLINE.has(r.status)).length} of ${R.length} online`;
-  $("#fleet-table").innerHTML = table(["Robot", "Status", "Location", "Battery", "Doing", ""], R.map(r => `<tr>
+  $("#fleet-table").innerHTML = table(["Robot", "Status", "Location", "Battery", "Credits", "Doing", ""], R.map(r => `<tr>
     <td><b style="color:var(--strong);font-weight:600">${esc(r.name)}</b><span class="sub-line">${esc([r.id, KINDS[r.kind] !== "Other" ? KINDS[r.kind] : "", r.connection === "simulated" ? "simulated" : ""].filter(Boolean).join(" · "))}</span></td>
-    <td>${badge("robot", r.status)}</td><td>${esc(r.zone || "—")}</td><td>${batteryCell(r.battery, r.status, r.seen_s_ago)}</td>
+    <td>${badge("robot", r.status)}</td><td>${esc(r.zone || "—")}</td><td>${batteryCell(r.battery, r.status, r.seen_s_ago)}</td><td>${creditCell(r.credits)}</td>
     <td>${r.active_tasks.length ? "Delivering a part" : '<span class="faint">—</span>'}</td>
     <td class="act">${r.source !== "file" ? `<button class="btn sm ghost danger" data-action="remove-robot" data-id="${esc(r.id)}" ${r.active_tasks.length ? "disabled" : ""}>Remove</button>`
       : r.status === "offline" ? `<button class="btn sm ghost" data-action="connect-robot" data-id="${esc(r.id)}">Connect</button>` : ""}</td></tr>`),
@@ -1256,24 +1280,11 @@ function renderZones() {
 }
 function syncSubnav() {
   document.querySelectorAll("#setup-nav button").forEach(b => b.classList.toggle("on", b.dataset.sub === setupSub));
-  document.querySelectorAll("#activity-nav button").forEach(b => b.classList.toggle("on", b.dataset.sub === activitySub));
-  ["fleet", "machines", "zones", "documents"].forEach(k => $("#sub-" + k).hidden = k !== setupSub);
-  ["updates", "jobs"].forEach(k => $("#sub-" + k).hidden = k !== activitySub);
+  ["fleet", "machines", "zones", "documents", "credits"].forEach(k => $("#sub-" + k).hidden = k !== setupSub);
 }
 function renderSetup() {
-  ({fleet: renderFleet, machines: renderMachines, zones: renderZones, documents: renderDocuments})[setupSub]();
+  ({fleet: renderFleet, machines: renderMachines, zones: renderZones, documents: renderDocuments, credits: renderCredits})[setupSub]();
 }
-function renderActivityTab() { activitySub === "jobs" ? renderJobs() : renderActivity(); }
-function renderJobs() {
-  $("#jobs-table").innerHTML = table(["What", "Machine", "Status", ""], S.jobs.map(j => `<tr>
-    <td><b style="color:var(--strong);font-weight:500">${esc(fileLabel(j.file))}</b><span class="sub-line">${fmtTime(j.created)}${j.document ? ` · <a href="${docUrl(j.document.id)}" target="_blank" rel="noopener">${esc(j.document.name)}</a>` : ""}</span></td>
-    <td>${esc((S.machines.find(m => m.id === j.machine_id) || {}).name || j.machine_id)}</td><td>${badge("job", j.status)}</td>
-    <td class="act">${j.status === "awaiting_confirmation" ? `<button class="btn sm ghost danger" data-action="cancel-job" data-id="${esc(j.id)}">Cancel</button><button class="btn sm go" data-action="approve-job" data-id="${esc(j.id)}">Start</button>` : ""}</td></tr>`), "Nothing yet.");
-  $("#tasks-table").innerHTML = table(["Robot", "Route", "Status"], S.tasks.map(t => `<tr>
-    <td>${t.robot_id ? `<b style="color:var(--strong);font-weight:500">${esc(t.robot_id)}</b>` : '<span class="faint">choosing…</span>'}</td>
-    <td>${esc(t.from_zone)} → ${esc(t.to_zone)}</td><td>${badge("task", t.status)}</td></tr>`), "Nothing yet.");
-}
-
 /* ------------------------------------------------------------------ documents */
 async function uploadDoc(file) {
   if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") throw new Error("only PDF files are accepted");
@@ -1289,18 +1300,107 @@ function renderDocuments() {
     : `<div class="result bad">Start the server with <span class="mono">--data-dir</span> to store documents.</div>`;
 }
 
-/* ------------------------------------------------------------------ activity */
-const EV_GROUPS = {all: ["All", null], production: ["Production", ["run", "job", "request"]], robots: ["Robots", ["task", "dispatch", "robot"]],
-                   alerts: ["Alerts", ["alert", "error", "checker", "model"]], setup: ["Setup", ["config"]]};
-const EV_COLOR = {run: "purple", request: "purple", job: "blue", dispatch: "cyan", task: "green", robot: "grey", config: "yellow", model: "orange", checker: "orange", error: "red", alert: "orange"};
-function renderActivity() {
-  $("#ev-filters").innerHTML = Object.entries(EV_GROUPS).map(([k, [l]]) => `<button class="${evFilter === k ? "on" : ""}" data-action="ev-filter" data-id="${k}">${l}</button>`).join("");
-  const kinds = (EV_GROUPS[evFilter] || EV_GROUPS.all)[1];
-  const ev = S.events.filter(e => !kinds || kinds.includes(e.kind));
-  $("#events-table").innerHTML = table(["Time", "What happened"], ev.map(e => `<tr><td class="muted" style="width:110px">${fmtTime(e.ts)}</td>
-    <td class="wrap"><span class="dot" style="display:inline-block;margin-right:10px;background:${COLORS[EV_COLOR[e.kind]] || COLORS.grey}"></span>${esc(e.text)}</td></tr>`), "Nothing yet.");
+/* ------------------------------------------------------------------ inference credits */
+const fmtCr = n => n == null ? "—" : (Math.abs(n) >= 1000 ? Math.round(n).toLocaleString() : (+n.toFixed(2)).toString());
+function creditCell(c) {
+  if (!c) return '<span class="faint">—</span>';
+  const set = S.credits.settings, cls = !c.can_run ? "s-red" : c.balance <= set.low_balance ? "s-orange" : "s-green";
+  const pct = Math.max(2, Math.min(100, 100 * c.balance / Math.max(set.default_balance, c.balance, 1)));
+  return `<span class="battery"><i><b style="width:${pct}%;background:${!c.can_run ? COLORS.red : c.balance <= set.low_balance ? COLORS.orange : COLORS.green}"></b></i><span class="badge ${cls}">${fmtCr(c.balance)}</span></span>`;
+}
+function renderCredits() {
+  const set = S.credits.settings, R = S.robots, acc = R.map(r => r.credits || {});
+  const total = acc.reduce((a, c) => a + (c.balance || 0), 0), day = acc.reduce((a, c) => a + (c.used_24h || 0), 0);
+  const out = R.filter(r => r.credits && !r.credits.can_run), low = R.filter(r => r.credits && r.credits.can_run && r.credits.balance <= set.low_balance);
+  const tile = (label, value, note, color) => `<div class="kpi"><div><div class="k-label">${label}</div><div class="k-val">${value}</div>${note ? `<div class="k-note" style="color:${color || "var(--muted)"}">${esc(note)}</div>` : ""}</div></div>`;
+  $("#cr-kpis").innerHTML = tile("Fleet balance", fmtCr(total), `${R.length} robot${R.length === 1 ? "" : "s"}`) +
+    tile("Used in 24 h", fmtCr(day), `${fmtCr(set.per_task)} credit${set.per_task === 1 ? "" : "s"} per task`) +
+    tile("Tasks left (est.)", set.per_task > 0 ? fmtCr(Math.floor(total / set.per_task)) : "∞", set.per_task > 0 ? "at the current price" : "tasks are free") +
+    tile("Need a top-up", out.length + low.length, out.length ? `${out.length} out of credits` : low.length ? `${low.length} low` : "all good", out.length ? COLORS.red : low.length ? COLORS.orange : COLORS.green);
+  $("#cr-hint").textContent = `robots under ${fmtCr(set.per_task)} credit${set.per_task === 1 ? "" : "s"} get no new tasks · alert below ${fmtCr(set.low_balance)}`;
+  $("#credits-table").innerHTML = table(["Robot", "Model", "Balance", "Used 24 h", "Used total", "Tasks run", "Topped up", ""], R.map(r => {
+    const c = r.credits || {};
+    return `<tr><td><b style="color:var(--strong);font-weight:600">${esc(r.name)}</b><span class="sub-line">${esc(r.id)}</span></td>
+      <td>${esc(r.model || KINDS[r.kind] || "—")}</td><td>${creditCell(r.credits)}${c.can_run === false ? '<span class="sub-line" style="color:var(--red)">paused: no credits</span>' : ""}</td>
+      <td>${fmtCr(c.used_24h)}</td><td class="muted">${fmtCr(c.used)}</td><td class="muted">${c.tasks ?? 0}</td><td class="muted">${fmtCr(c.topped_up)}</td>
+      <td class="act"><button class="btn sm ghost" data-action="top-up" data-id="${esc(r.id)}">Top up</button></td></tr>`;
+  }), "No robots yet.");
+  $("#credits-log").innerHTML = table(["Time", "Robot", "Change", "Balance", "Why"], S.credits.log.slice(0, 25).map(e => `<tr>
+    <td class="muted">${fmtTime(e.ts)}</td><td class="id">${esc(e.robot_id)}</td>
+    <td style="color:${e.amount < 0 ? "var(--text)" : COLORS.green};font-weight:500">${e.amount > 0 ? "+" : ""}${fmtCr(e.amount)}</td>
+    <td>${fmtCr(e.balance)}</td><td class="muted">${esc(e.reason)}</td></tr>`), "No credit activity yet.");
+}
+function dlgTopUp(id) {
+  const all = id === "*", r = S.robots.find(x => x.id === id), c = (r && r.credits) || {};
+  openDialog(all ? "Top up every robot" : `Inference credits · ${r ? r.name : id}`, `
+    ${all ? "" : `<dl class="kv" style="margin-top:0"><dt>Balance</dt><dd>${fmtCr(c.balance)}</dd><dt>Used in 24 h</dt><dd>${fmtCr(c.used_24h)}</dd><dt>Tasks run</dt><dd>${c.tasks ?? 0}</dd></dl>`}
+    <div class="seg mt" id="tu-mode"><button type="button" class="on" data-m="add">Add credits</button><button type="button" data-m="set">Set balance</button></div>
+    <div class="form-grid mt"><label class="field"><span id="tu-label">Credits to add${all ? " to each robot" : ""}</span>
+      <input type="number" name="amount" min="0" step="1" value="${Math.round(S.credits.settings.default_balance)}" required></label>
+      <div class="chips" style="align-self:end;margin:0">${[100, 500, 1000].map(n => `<button type="button" data-amt="${n}">+${n}</button>`).join("")}</div></div>
+    <p class="muted" style="margin-bottom:0">Each task a robot runs costs ${fmtCr(S.credits.settings.per_task)} credit${S.credits.settings.per_task === 1 ? "" : "s"}. A robot that cannot pay for its next task waits until it is topped up.</p>`,
+    foot("Save"), async form => {
+      const n = Number(form.elements.amount.value), mode = $("#tu-mode .on").dataset.m;
+      await api(`/api/credits/${encodeURIComponent(id)}`, {body: mode === "set" ? {balance: n} : {add: n}});
+      toast(`${all ? "Every robot" : id}: ${mode === "set" ? "balance set to " + n : "+" + n + " credits"}`, "ok"); refresh();
+    });
+  $("#tu-mode").onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#tu-mode button").forEach(x => x.classList.toggle("on", x === b));
+    $("#tu-label").textContent = b.dataset.m === "set" ? "New balance" : `Credits to add${all ? " to each robot" : ""}`; };
+  document.querySelectorAll("#dlg [data-amt]").forEach(b => b.onclick = () => { $("#dlg-form").elements.amount.value = b.dataset.amt; });
+}
+function dlgCreditSettings() {
+  const st = S.credits.settings;
+  openDialog("Credit pricing & alerts", `<div class="form-grid">
+      <label class="field"><span>Credits per task</span><input type="number" name="per_task" min="0" step="0.1" value="${st.per_task}" required><small>One task = one policy inference episode</small></label>
+      <label class="field"><span>Low balance alert</span><input type="number" name="low_balance" min="0" step="1" value="${st.low_balance}" required><small>Warn in chat below this</small></label>
+      <label class="field"><span>Starting balance for new robots</span><input type="number" name="default_balance" min="0" step="1" value="${st.default_balance}" required></label></div>`,
+    foot("Save"), async form => {
+      const E = form.elements;
+      await api("/api/credits", {body: {per_task: Number(E.per_task.value), low_balance: Number(E.low_balance.value), default_balance: Number(E.default_balance.value)}});
+      toast("Credit settings saved", "ok"); refresh();
+    });
 }
 
+/* ------------------------------------------------------------------ data collection */
+const dc = {list: null, loading: false, at: 0, count: -1, robot: "", model: ""};
+const fmtDur = s => { s = Math.round(s); return s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+async function loadEpisodes() {
+  if (dc.loading) return; dc.loading = true;
+  try { dc.list = (await api("/api/episodes")).episodes; dc.at = Date.now(); dc.count = S.episode_count; renderData(); }
+  catch (e) { toast(e.message, "bad"); }
+  finally { dc.loading = false; }
+}
+function renderData() {
+  if (!dc.list || dc.count !== S.episode_count) { if (!dc.loading) loadEpisodes(); if (!dc.list) { $("#dc-table").innerHTML = '<div class="empty">Loading episodes…</div>'; return; } }
+  const L = dc.list, hours = L.reduce((a, e) => a + e.duration_s, 0) / 3600, bytes = L.reduce((a, e) => a + e.size_bytes, 0);
+  const robots = [...new Set(L.map(e => e.robot.id))], models = [...new Set(L.map(e => e.robot.model))];
+  const today = L.filter(e => S.now - e.created < 86400).length, ok = L.filter(e => e.ok).length;
+  const tile = (label, value, small, note) => `<div class="kpi"><div><div class="k-label">${label}</div><div class="k-val">${value}${small ? `<small>${small}</small>` : ""}</div>${note ? `<div class="k-note muted">${esc(note)}</div>` : ""}</div></div>`;
+  $("#dc-kpis").innerHTML = tile("Episodes", L.length, "", `${today} in the last 24 h`) + tile("Hours recorded", hours >= 10 ? Math.round(hours) : hours.toFixed(2), "h", `${L.reduce((a, e) => a + e.frames, 0).toLocaleString()} frames per camera`)
+    + tile("Robots recording", robots.length, `/ ${S.robots.length}`, `${models.length} robot model${models.length === 1 ? "" : "s"}`)
+    + tile("Data size", bytes > 1e9 ? (bytes / 1e9).toFixed(1) : Math.round(bytes / 1e6), bytes > 1e9 ? "GB" : "MB", L.length ? `${Math.round(100 * ok / L.length)}% successful` : "");
+  const rs = $("#dc-robot"), ms = $("#dc-model");
+  const ro = `<option value="">All robots</option>` + robots.map(id => `<option value="${esc(id)}" ${id === dc.robot ? "selected" : ""}>${esc(id)}</option>`).join("");
+  const mo = `<option value="">All robot models</option>` + models.map(m => `<option ${m === dc.model ? "selected" : ""}>${esc(m)}</option>`).join("");
+  if (rs.dataset.sig !== ro) { rs.innerHTML = ro; rs.dataset.sig = ro; rs.onchange = () => { dc.robot = rs.value; renderData(); }; }
+  if (ms.dataset.sig !== mo) { ms.innerHTML = mo; ms.dataset.sig = mo; ms.onchange = () => { dc.model = ms.value; renderData(); }; }
+  const shown = L.filter(e => (!dc.robot || e.robot.id === dc.robot) && (!dc.model || e.robot.model === dc.model));
+  const html = table(["Episode", "Robot", "Robot model", "Skill", "Duration", "Recorded", "Result", ""], shown.slice(0, 200).map(e => `<tr class="ep-row" data-action="open-episode" data-id="${esc(e.id)}">
+    <td><span class="id">${esc(e.id)}</span><span class="sub-line">${esc(e.task_id || "")}${e.source === "simulated" ? " · simulated" : ""}</span></td>
+    <td><b style="color:var(--strong);font-weight:500">${esc(e.robot.name)}</b><span class="sub-line">${esc(e.robot.id)}</span></td>
+    <td><span class="tag">${esc(e.robot.model)}</span></td>
+    <td><b style="font-weight:500;color:var(--strong)">${esc(e.skill.name)}</b><span class="sub-line">${esc(e.skill.group ? e.skill.group.title : e.skill.category)}</span></td>
+    <td class="mono">${fmtDur(e.duration_s)}</td><td class="muted">${new Date(e.created * 1000).toLocaleString([], {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"})}</td>
+    <td>${e.ok ? '<span class="badge s-green">Success</span>' : '<span class="badge s-red">Failed</span>'}</td>
+    <td class="act"><button class="btn sm primary" data-action="open-episode" data-id="${esc(e.id)}">Open ▸</button></td></tr>`),
+    L.length ? "No episodes match the filter." : "No episodes yet. Every task a robot finishes is recorded here.");
+  if ($("#dc-table").dataset.sig !== html) { $("#dc-table").innerHTML = html; $("#dc-table").dataset.sig = html; }
+}
+function openEpisode(id) {
+  const go = () => window.EpisodeViewer.open(id, {token, api, esc});
+  window.EpisodeViewer ? go() : window.addEventListener("viewer-ready", go, {once: true});
+}
 /* ------------------------------------------------------------------ dialogs */
 const dlg = $("#dlg");
 function openDialog(title, body, foot, onSubmit) {
@@ -1496,7 +1596,7 @@ function dlgAddZone() {
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab]"); if (t) return setTab(t.dataset.tab);
   const sb = e.target.closest("[data-sub]");
-  if (sb) { if (sb.parentElement.id === "setup-nav") setupSub = sb.dataset.sub; else activitySub = sb.dataset.sub; syncSubnav(); if (S) render(); return; }
+  if (sb) { setupSub = sb.dataset.sub; syncSubnav(); if (S) render(); return; }
   const a = e.target.closest("[data-action]"); if (!a || !S) return;
   const id = a.dataset.id;
   switch (a.dataset.action) {
@@ -1512,19 +1612,21 @@ document.addEventListener("click", e => {
     case "print-file": return printFile(id, a.dataset.file);
     case "delete-file": return deleteFile(id, a.dataset.file);
     case "remove-doc": return dlgConfirm(`Delete ${id}`, `Delete document <b>${esc(id)}</b>? Work orders that reference it will no longer be able to open it.`, "Delete", () => api(`/api/documents/${encodeURIComponent(id)}`, {method: "DELETE"}));
-    case "ev-filter": evFilter = id; return renderActivity();
+    case "top-up": return dlgTopUp(id);
+    case "credit-settings": return dlgCreditSettings();
+    case "open-episode": return openEpisode(id);
     case "sc-spin": { const on = window.Showcase && window.Showcase.toggleSpin(); a.textContent = on ? "⏸" : "▶"; return; }
     case "sc-reset": return window.Showcase && window.Showcase.reset();
     case "chat-clear-doc": chatState.doc = null; chatState.print = null; return syncComposers(true);
     case "suggest": { const f = document.querySelector('form.composer[data-chat=main]'); f.querySelector("textarea").value = a.dataset.text; return sendChat(f); }
-    case "step-remove": setup.steps.splice(Number(id), 1); saveSetup(); sig.product = ""; return renderProduction();
+    case "sf-run-idea": return startRunWithAssistant(a.dataset.text);
     case "setup-clear-doc": setup.docId = null; saveSetup(); return renderProduction();
     case "run-pause": return runAction(id, "pause");
     case "run-resume": return runAction(id, "resume");
     case "run-stop": return dlgConfirm(`Stop ${id}`, `Stop production run <b>${esc(id)}</b>? Machines already running finish their current part and robots still deliver it; no new jobs are started.`, "Stop Run", () => api(`/api/runs/${encodeURIComponent(id)}/stop`, {body: {}}).then(() => { sig = {}; }));
   }
 });
-$("#setup-form").addEventListener("submit", e => { e.preventDefault(); startRun(); });
+$("#setup-form").addEventListener("submit", e => { e.preventDefault(); const i = $("#sf-run-text"); if (i) startRunWithAssistant(i.value); });
 const drop = $("#doc-drop"), docFile = $("#doc-file");
 docFile.onchange = async () => { if (docFile.files[0]) { try { await uploadDoc(docFile.files[0]); refresh(); } catch (e) { toast(e.message, "bad"); } docFile.value = ""; } };
 drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
@@ -1535,6 +1637,549 @@ initComposers();
 setTab(tab);
 refresh().then(() => { if (tab === "orders") buildOrderForm(); });
 setInterval(refresh, 2000);
+</script>
+
+<script type="module">
+// Episode viewer for the Data Collection tab: every stream of one robot episode on one screen,
+// synced to one playback clock (robot version of the glove episode viewer).
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+
+const SPEEDS = [0.25, 0.5, 1, 1.5, 2, 4];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmtClock = ms => { const s = Math.max(0, ms) / 1000; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; };
+const heat = v => {   // 0..1 → dark blue → purple → orange → yellow
+  v = clamp(v, 0, 1);
+  const stops = [[23, 25, 34], [76, 61, 170], [139, 128, 249], [240, 120, 60], [250, 220, 90]];
+  const f = v * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(f)), t = f - i;
+  const c = stops[i].map((x, k) => Math.round(x + (stops[i + 1][k] - x) * t));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+};
+const PHASES = {start: "Home pose", approach: "Approaching the part", touch: "Touching the part", grasp: "Grasping", lift: "Lifting",
+                drive: "Driving", arrive: "Arriving", carry: "Carrying", place: "Placing", release: "Releasing", retreat: "Retreating", home: "Done"};
+
+/* ------------------------------------------------------------------ clock (outside any re-render; panels subscribe) */
+class Clock {
+  constructor(dur) { this.t = 0; this.dur = dur; this.playing = false; this.rate = 1; this.loop = null; this.subs = new Set(); this.last = 0; this.raf = 0; }
+  start() { const step = now => { this.raf = requestAnimationFrame(step); this.frame(now); }; this.raf = requestAnimationFrame(step); }
+  stop() { cancelAnimationFrame(this.raf); this.subs.clear(); }
+  frame(now) {
+    const dt = this.last ? Math.min(100, now - this.last) : 0; this.last = now;
+    if (this.playing) {
+      this.t += dt * this.rate;
+      if (this.loop && this.t >= this.loop[1]) this.t = this.loop[0];
+      if (this.t >= this.dur) { this.t = this.dur; this.playing = false; }
+    }
+    this.subs.forEach(f => f(this));
+  }
+  seek(ms) { this.t = clamp(ms, 0, this.dur); }
+  toggle() { if (!this.playing && this.t >= this.dur) this.t = 0; this.playing = !this.playing; }
+  on(f) { this.subs.add(f); return () => this.subs.delete(f); }
+}
+
+/* ------------------------------------------------------------------ robot model (SO-101 style arm, optional mobile base) */
+function buildScene(m) {
+  const {h0, l1, l2, l3} = m.arm, sc = m.streams.scene;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1a1c25);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x404458, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(0.6, 1.4, 0.8); scene.add(sun);
+  const mat = c => new THREE.MeshStandardMaterial({color: c, roughness: 0.55, metalness: 0.08});
+  const shell = mat(0xf1f1f4), dark = mat(0x2b2f3d), accent = mat(0x8b80f9), table = mat(0x6b5a48), floor = mat(0x2a2d38);
+  const box = (w, h, d, material, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material); o.position.set(x, y, z); return o; };
+  const cyl = (r, h, material) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 28), material);
+  const drive = sc.place.base_x || 0;
+
+  const grid = new THREE.GridHelper(4, 40, 0x3a3f52, 0x2a2e3d); grid.position.y = sc.mobile ? -0.45 : -0.75; scene.add(grid);
+  if (sc.mobile) {   // two work tables the robot drives between (along -Z)
+    scene.add(box(0.34, 0.45, 0.4, table, 0.2, -0.225, 0), box(0.34, 0.45, 0.4, table, 0.2, -0.225, -drive));
+  } else {
+    scene.add(box(0.7, 0.03, 0.8, table, 0.08, -0.015, 0));
+    const leg = (x, z) => scene.add(box(0.04, 0.72, 0.04, floor, x, -0.39, z));
+    leg(-0.24, -0.36); leg(-0.24, 0.36); leg(0.4, -0.36); leg(0.4, 0.36);
+  }
+  // place target marker
+  const target = new THREE.Mesh(new THREE.RingGeometry(0.025, 0.032, 32), new THREE.MeshBasicMaterial({color: 0x4cc38a, side: THREE.DoubleSide}));
+  target.rotation.x = -Math.PI / 2;
+  const pp = sc.place.pan * Math.PI / 180;
+  target.position.set(sc.place.r * Math.cos(pp), 0.001, -sc.place.r * Math.sin(pp) - drive);
+  scene.add(target);
+
+  const root = new THREE.Group(); scene.add(root);   // moves with the mobile base
+  if (sc.mobile) {
+    root.add(box(0.3, 0.4, 0.32, dark, -0.07, -0.22, 0), box(0.3, 0.02, 0.32, accent, -0.07, -0.01, 0));
+    for (const [x, z] of [[-0.18, 0.17], [0.04, 0.17], [-0.18, -0.17], [0.04, -0.17]]) {
+      const w = cyl(0.05, 0.03, mat(0x111318)); w.rotation.x = Math.PI / 2; w.position.set(x, -0.4, z); root.add(w);
+    }
+  }
+  const base = cyl(0.05, 0.03, dark); base.position.y = 0.015; root.add(base);
+  const pan = new THREE.Group(); root.add(pan);
+  pan.add(box(0.06, h0 - 0.03, 0.055, shell, 0, 0.03 + (h0 - 0.03) / 2, 0));
+  const joint = (parent, r = 0.024) => { const j = cyl(r, 0.062, accent); j.rotation.x = Math.PI / 2; parent.add(j); };
+  const shoulder = new THREE.Group(); shoulder.position.y = h0; pan.add(shoulder); joint(shoulder);
+  shoulder.add(box(0.034, l1, 0.04, shell, 0, l1 / 2, 0));
+  const elbow = new THREE.Group(); elbow.position.y = l1; shoulder.add(elbow); joint(elbow, 0.021);
+  elbow.add(box(0.03, l2, 0.036, shell, 0, l2 / 2, 0));
+  const wrist = new THREE.Group(); wrist.position.y = l2; elbow.add(wrist); joint(wrist, 0.018);
+  const roll = new THREE.Group(); wrist.add(roll);
+  roll.add(box(0.05, 0.04, 0.034, shell, 0, 0.02, 0));
+  const jawA = box(0.008, l3 - 0.04, 0.026, dark), jawB = box(0.008, l3 - 0.04, 0.026, dark);
+  jawA.position.y = jawB.position.y = 0.04 + (l3 - 0.04) / 2; roll.add(jawA, jawB);
+  const tip = new THREE.Object3D(); tip.position.y = l3; roll.add(tip);
+  // cameras on the robot: head (on the base, looking at the work area) and wrist (between the jaws)
+  const headCam = new THREE.PerspectiveCamera(62, 16 / 9, 0.01, 10);
+  headCam.position.set(-0.2, 0.42, 0.05); root.add(headCam);
+  headCam.lookAt(new THREE.Vector3(0.18, 0, -0.02).add(root.position));
+  const wristCam = new THREE.PerspectiveCamera(78, 16 / 9, 0.005, 10);
+  wristCam.position.set(0, 0.035, 0.03); wristCam.rotation.set(Math.PI / 2, 0, 0); wristCam.rotation.order = "XYZ"; roll.add(wristCam);
+  // the part
+  const ph = sc.part_h;
+  const part = box(0.034, ph * 2, 0.034, mat(0xf08c3c)); scene.add(part);
+  // fingertip path (drawn in the 3D view only)
+  const pts = m.streams.q.map((q, i) => fk(m, q, m.streams.base[i][0]));
+  const trail = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color: 0x5aa9f8, transparent: true, opacity: 0.7}));
+  scene.add(trail);
+  const pp0 = sc.pick.pan * Math.PI / 180;
+  const pickPos = new THREE.Vector3(sc.pick.r * Math.cos(pp0), ph, -sc.pick.r * Math.sin(pp0));
+  return {scene, root, pan, shoulder, elbow, wrist, roll, jawA, jawB, tip, part, pickPos, trail, headCam, wristCam,
+          placePos: null, holding: sc.holding};
+}
+function fk(m, q, bx) {   // fingertip position, the same maths as the Python IK
+  const {h0, l1, l2, l3} = m.arm, r = x => x * Math.PI / 180;
+  let a = r(q[1]), x = l1 * Math.sin(a), y = h0 + l1 * Math.cos(a);
+  a += r(q[2]); x += l2 * Math.sin(a); y += l2 * Math.cos(a);
+  a += r(q[3]); x += l3 * Math.sin(a); y += l3 * Math.cos(a);
+  const p = r(q[0]);
+  return new THREE.Vector3(x * Math.cos(p), y, -x * Math.sin(p) - bx);
+}
+function pose(R, m, f) {   // f = fractional sample index
+  const S = m.streams, n = S.q.length, i = clamp(Math.floor(f), 0, n - 1), j = Math.min(n - 1, i + 1), a = clamp(f - i, 0, 1);
+  const q = S.q[i].map((v, k) => v + (S.q[j][k] - v) * a), bx = S.base[i][0] + (S.base[j][0] - S.base[i][0]) * a;
+  const d = x => x * Math.PI / 180;
+  R.root.position.z = -bx;
+  R.pan.rotation.y = d(q[0]); R.shoulder.rotation.z = -d(q[1]); R.elbow.rotation.z = -d(q[2]); R.wrist.rotation.z = -d(q[3]); R.roll.rotation.y = d(q[4]);
+  const open = 0.006 + 0.03 * q[5] / 100;
+  R.jawA.position.x = open; R.jawB.position.x = -open;
+  const u = f / (n - 1);
+  R.scene.updateMatrixWorld(true);
+  const tipW = R.tip.getWorldPosition(new THREE.Vector3());
+  if (!R.placePos) {   // where the part is set down: the fingertip at the end of the holding window
+    const k = Math.round(R.holding[1] * (n - 1));
+    R.placePos = fk(m, S.q[k], S.base[k][0]); R.placePos.y = m.streams.scene.part_h;
+  }
+  if (u < R.holding[0]) R.part.position.copy(R.pickPos);
+  else if (u <= R.holding[1]) { R.part.position.copy(tipW); R.part.rotation.y = d(q[0] + q[4]); }
+  else R.part.position.copy(R.placePos);
+  return {q, bx, tipW};
+}
+
+/* ------------------------------------------------------------------ panels */
+function panel(n, id, title, hint) {
+  const el = document.createElement("section");
+  el.className = "vp"; el.dataset.panel = id;
+  el.innerHTML = `<header class="vp-h"><h3><b>${n}.</b> ${title}${hint ? `<small>${hint}</small>` : ""}</h3><div class="vp-a"></div>
+    <button class="vp-x" data-expand title="Expand (Esc closes)">⤢</button></header><div class="vp-b"></div>`;
+  return {el, body: el.querySelector(".vp-b"), actions: el.querySelector(".vp-a")};
+}
+function seg(options, value, onChange) {
+  const el = document.createElement("div"); el.className = "vseg";
+  const draw = v => { el.innerHTML = options.map(([k, l, dis]) => `<button data-v="${k}" class="${k === v ? "on" : ""}" ${dis ? "disabled" : ""}>${l}</button>`).join(""); };
+  el.onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; draw(b.dataset.v); onChange(b.dataset.v); };
+  draw(value); el.set = draw; return el;
+}
+function sizeRenderer(r, w, h) {   // setSize resets the canvas, so only when the size changed
+  const dpr = Math.min(2, devicePixelRatio || 1), v = r.getSize(new THREE.Vector2());
+  if (r.getPixelRatio() !== dpr) r.setPixelRatio(dpr);
+  if (Math.round(v.x) !== Math.round(w) || Math.round(v.y) !== Math.round(h)) r.setSize(w, h, false);
+}
+function fitCanvas(canvas, ctx) {
+  const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  if (canvas.width !== Math.round(r.width * dpr) || canvas.height !== Math.round(r.height * dpr)) { canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); }
+  if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [r.width, r.height];
+}
+
+/* ------------------------------------------------------------------ the viewer */
+let current = null;
+async function open(id, {token, api, esc}) {
+  if (current) current.close();
+  const root = document.createElement("div");
+  root.className = "epv"; root.tabIndex = -1;
+  root.innerHTML = `<div class="epv-head"><button class="epv-btn" data-close title="Back to episodes (Esc)">←</button>
+      <div style="min-width:0"><div class="t">${esc(id)}</div><div class="s">Loading episode…</div></div><div class="epv-x"><button class="epv-btn" data-close title="Close">✕</button></div></div>
+    <div class="epv-grid"><div class="epv-load">Loading episode…</div></div><div class="epv-bar"></div>`;
+  document.body.appendChild(root); document.body.style.overflow = "hidden"; root.focus();
+  const cleanups = [];
+  const close = () => {
+    cleanups.forEach(f => { try { f(); } catch (e) {} });
+    root.remove(); document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (current && current.root === root) current = null;
+  };
+  current = {root, close};
+  root.addEventListener("click", e => { if (e.target.closest("[data-close]")) close(); });
+
+  let m;
+  try { m = await api(`/api/episodes/${encodeURIComponent(id)}/manifest`); }
+  catch (e) { root.querySelector(".epv-grid").innerHTML = `<div class="epv-load">Could not load the episode: ${esc(e.message)}</div>`; return; }
+  if (!root.isConnected) return;
+  const S = m.streams, N = S.q.length, HZ = S.rate_hz, dur = S.t_ms[N - 1];
+  const clock = new Clock(dur); clock.start(); cleanups.push(() => clock.stop());
+  const idx = () => clamp(clock.t / 1000 * HZ, 0, N - 1);
+  const sampleAt = () => Math.round(idx());
+  const phaseAt = t => { let p = S.events[0]; for (const e of S.events) if (e.t_ms <= t) p = e; return p; };
+  const view = {layout: "both", overlay: true, expanded: null};
+
+  root.querySelector(".epv-head > div").innerHTML = `<div class="t">${esc(m.id)} · ${esc(m.skill.name)}</div>
+    <div class="s">${esc(m.robot.name)} (${esc(m.robot.id)}) · ${esc(m.robot.model)} · ${new Date(m.created * 1000).toLocaleString()} · ${fmtClock(dur)} · ${m.frames} frames @ ${HZ} Hz${m.source === "simulated" ? " · simulated recording" : ""}</div>`;
+  root.querySelector(".epv-x").insertAdjacentHTML("afterbegin", `<span class="chip">${m.ok ? "✓ success" : "✕ failed"}</span>`);
+  const grid = root.querySelector(".epv-grid"); grid.innerHTML = "";
+  const R = buildScene(m);
+
+  // 1. cameras ------------------------------------------------------------------
+  const p1 = panel(1, "cameras", "Robot cameras", "what the robot sees");
+  p1.el.style.gridColumn = "span 5";
+  const camWrap = document.createElement("div"); camWrap.className = "cam-wrap"; p1.body.appendChild(camWrap);
+  const camCanvas = document.createElement("canvas"), camOver = document.createElement("canvas");
+  camWrap.append(camCanvas, camOver);
+  const camR = new THREE.WebGLRenderer({canvas: camCanvas, antialias: true}); camR.setScissorTest(true);
+  cleanups.push(() => { camR.dispose(); camR.forceContextLoss(); });
+  const layoutSeg = seg([["head", "Head"], ["both", "Head+Wrist"], ["wrist", "Wrist"]], view.layout, v => { view.layout = v; barLayout.set(v); });
+  const overlaySeg = seg([["on", "Tracker"], ["off", "Raw"]], "on", v => { view.overlay = v === "on"; barOverlay.classList.toggle("on", view.overlay); });
+  p1.actions.append(overlaySeg, layoutSeg);
+  const octx = camOver.getContext("2d");
+  const drawCams = () => {
+    const [w, h] = fitCanvas(camOver, octx);
+    if (!w || !h) return;
+    sizeRenderer(camR, w, h);
+    const views = view.layout === "both" ? [["head", R.headCam], ["wrist", R.wristCam]] : view.layout === "head" ? [["head", R.headCam]] : [["wrist", R.wristCam]];
+    const vw = w / views.length, vh = Math.min(h, vw * 9 / 16), y0 = (h - vh) / 2;
+    camR.setScissor(0, 0, w, h); camR.setViewport(0, 0, w, h); camR.setClearColor(0x000000); camR.clear();
+    R.trail.visible = false;
+    octx.clearRect(0, 0, w, h);
+    const frame = sampleAt();
+    views.forEach(([name, cam], k) => {
+      cam.aspect = vw / vh; cam.updateProjectionMatrix();
+      camR.setViewport(k * vw, y0, vw, vh); camR.setScissor(k * vw, y0, vw, vh);
+      camR.render(R.scene, cam);
+      octx.fillStyle = "rgba(0,0,0,.55)"; octx.fillRect(k * vw + 8, y0 + 8, 150, 20);
+      octx.fillStyle = "#fff"; octx.font = "11px ui-monospace,monospace";
+      octx.fillText(`${name.toUpperCase()} · ${fmtClock(clock.t)} · #${frame}`, k * vw + 14, y0 + 22);
+      if (view.overlay) {   // tracker: the part's box projected into this camera
+        cam.updateMatrixWorld();
+        const bb = new THREE.Box3().setFromObject(R.part), xs = [], ys = [];
+        for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
+          const v = new THREE.Vector3(x, y, z).project(cam);
+          if (v.z < 1) { xs.push(k * vw + (v.x + 1) / 2 * vw); ys.push(y0 + (1 - v.y) / 2 * vh); }
+        }
+        if (xs.length === 8) {
+          const x0 = clamp(Math.min(...xs), k * vw, (k + 1) * vw), x1 = clamp(Math.max(...xs), k * vw, (k + 1) * vw), ya = clamp(Math.min(...ys), y0, y0 + vh), yb = clamp(Math.max(...ys), y0, y0 + vh);
+          if (x1 - x0 > 2 && yb - ya > 2) {
+            octx.strokeStyle = "#f0b429"; octx.lineWidth = 1.5; octx.strokeRect(x0, ya, x1 - x0, yb - ya);
+            octx.fillStyle = "#f0b429"; octx.fillText(`part ${(0.82 + 0.15 * Math.sin(frame / 9)).toFixed(2)}`, x0, Math.max(y0 + 12, ya - 4));
+          }
+        }
+      }
+      if (views.length === 2 && k === 0) { octx.fillStyle = "#000"; octx.fillRect(vw - 1, 0, 2, h); }
+    });
+    R.trail.visible = view.trail !== false;
+  };
+  grid.appendChild(p1.el);
+
+  // 2. robot model ----------------------------------------------------------------
+  const p2 = panel(2, "robot", "Robot model", `${m.robot.model} · joint states`);
+  p2.el.style.gridColumn = "span 4";
+  const roboCanvas = document.createElement("canvas"); roboCanvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;cursor:grab";
+  p2.body.appendChild(roboCanvas);
+  const phaseTag = document.createElement("div");
+  phaseTag.style.cssText = "position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);border-radius:6px;padding:4px 8px;font-size:11px;pointer-events:none";
+  p2.body.appendChild(phaseTag);
+  const roboR = new THREE.WebGLRenderer({canvas: roboCanvas, antialias: true});
+  cleanups.push(() => { roboR.dispose(); roboR.forceContextLoss(); });
+  const orbit = new THREE.PerspectiveCamera(40, 1, 0.01, 20);
+  const drive = m.streams.scene.place.base_x || 0;
+  const look = new THREE.Vector3(0.05, 0.1, -drive / 2);
+  orbit.position.set(0.75, 0.55 + drive * 0.15, 0.7 + drive * 0.3);
+  const controls = new OrbitControls(orbit, roboCanvas); controls.target.copy(look); controls.enableDamping = true; controls.update();
+  let follow = false;
+  view.trail = true;
+  p2.actions.append(seg([["on", "Path"], ["off", "No path"]], "on", v => { view.trail = v === "on"; R.trail.visible = view.trail; }),
+                    seg([["free", "Orbit"], ["follow", "Follow"]], "free", v => { follow = v === "follow"; }));
+  const drawRobot = () => {
+    const r = roboCanvas.getBoundingClientRect(); if (!r.width || !r.height) return;
+    sizeRenderer(roboR, r.width, r.height);
+    orbit.aspect = r.width / r.height; orbit.updateProjectionMatrix();
+    if (follow) { const tz = R.root.position.z; controls.target.set(0.05, 0.1, tz); }
+    controls.update(); roboR.render(R.scene, orbit);
+  };
+  grid.appendChild(p2.el);
+
+  // 3. synchronized sensor timeline -----------------------------------------------------
+  const p3 = panel(3, "timeline", "Synchronized sensor timeline", "every stream, one clock");
+  p3.el.style.gridColumn = "span 3";
+  p3.body.style.display = "flex"; p3.body.style.flexDirection = "column";
+  p3.body.innerHTML = `<div style="position:relative;flex:1;min-height:0"><canvas style="position:absolute;inset:0;width:100%;height:100%;cursor:crosshair"></canvas>
+    <div class="scrub-tip" hidden style="position:absolute;top:2px;transform:translateX(-50%);background:rgba(0,0,0,.85);font:10px ui-monospace,monospace;padding:2px 6px;border-radius:4px;pointer-events:none;white-space:nowrap"></div></div>
+    <div class="v-note">Camera rows: frames delivered · Joints: mean speed · Force: |F| at the wrist · Tactile: total fingertip pressure</div>`;
+  const tlCanvas = p3.body.querySelector("canvas"), tlTip = p3.body.querySelector(".scrub-tip"), tlctx = tlCanvas.getContext("2d");
+  const LBL = 112;
+  const series = (() => {
+    const B = 400, out = {speed: [], grip: [], force: [], tact: [], base: []};
+    for (let b = 0; b < B; b++) {
+      const i0 = Math.floor(b * N / B), i1 = Math.max(i0 + 1, Math.floor((b + 1) * N / B));
+      let sp = 0, g = 0, f = 0, ta = 0, bs = 0, c = 0;
+      for (let i = i0; i < i1 && i < N; i++, c++) {
+        sp += S.qd[i].slice(0, 5).reduce((a, v) => a + Math.abs(v), 0) / 5; g += S.gripper[i];
+        f += Math.hypot(S.ft[i][0], S.ft[i][1], S.ft[i][2]); ta += S.tactile[i].reduce((a, v) => a + v, 0);
+        bs += i ? Math.abs(S.base[i][0] - S.base[i - 1][0]) * HZ : 0;
+      }
+      c = Math.max(1, c); out.speed.push(sp / c); out.grip.push(g / c); out.force.push(f / c); out.tact.push(ta / c); out.base.push(bs / c);
+    }
+    return out;
+  })();
+  const rows = [["Head camera", `${m.frames} frames`, "frames"], ["Wrist camera", `${m.frames} frames`, "frames"],
+    ["Joints", "mean speed", "line", series.speed, "#5aa9f8"], ["Gripper", "opening %", "line", series.grip, "#8b80f9"],
+    ["Wrist F/T", "6-axis · |F| N", "line", series.force, "#f0b429"], ["Tactile", `2 × ${m.taxels}×${m.taxels} taxels`, "heat", series.tact]]
+    .concat(m.streams.scene.mobile ? [["Base", "speed m/s", "line", series.base, "#4cc38a"]] : [])
+    .concat([["Microphone", `${m.audio.rate / 1000} kHz mono`, "span"], ["Events", `${S.events.length}`, "events"]]);
+  let tlBase = null, tlKey = "";
+  const drawTimeline = () => {
+    const [W, H] = fitCanvas(tlCanvas); if (!W || !H) return;
+    const dpr = Math.min(2, devicePixelRatio || 1), key = `${W}x${H}`;
+    const X = ms => LBL + ms / dur * (W - LBL);
+    if (key !== tlKey) {
+      tlKey = key; tlBase = document.createElement("canvas"); tlBase.width = W * dpr; tlBase.height = H * dpr;
+      const c = tlBase.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const rh = H / rows.length;
+      rows.forEach(([label, sub, kind, data, col], k) => {
+        const y = k * rh, top = y + 4, h = rh - 8;
+        if (k % 2) { c.fillStyle = "rgba(255,255,255,.025)"; c.fillRect(0, y, W, rh); }
+        c.fillStyle = "#e8e9f0"; c.font = "600 11px system-ui,sans-serif"; c.fillText(label, 8, y + rh / 2 - 1);
+        c.fillStyle = "#8d92a6"; c.font = "9.5px ui-monospace,monospace"; c.fillText(sub, 8, y + rh / 2 + 10);
+        if (kind === "frames") { c.fillStyle = "rgba(139,128,249,.55)"; c.fillRect(LBL, top + h * 0.25, W - LBL, h * 0.5); }
+        else if (kind === "line") {
+          const max = Math.max(1e-6, ...data); c.strokeStyle = col; c.lineWidth = 1.3; c.beginPath();
+          data.forEach((v, b) => { const px = LBL + (b + 0.5) / data.length * (W - LBL), py = top + h - v / max * h; b ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke();
+        } else if (kind === "heat") {
+          const max = Math.max(1e-6, ...data);
+          data.forEach((v, b) => { c.fillStyle = heat(v / max); c.fillRect(LBL + b / data.length * (W - LBL), top + h * 0.15, (W - LBL) / data.length + 0.5, h * 0.7); });
+        } else if (kind === "span") { c.fillStyle = "rgba(90,169,248,.5)"; c.fillRect(X(m.audio.start_ms), top + h * 0.3, X(m.audio.duration_ms) - X(m.audio.start_ms), h * 0.4); }
+        else if (kind === "events") { c.fillStyle = "#e8e9f0"; S.events.forEach(e => c.fillRect(X(e.t_ms) - 0.5, top, 1.5, h)); }
+      });
+      const step = [1, 2, 5, 10, 15, 30, 60].map(s => s * 1000).find(s => dur / s * 60 < W - LBL) || 120000;
+      c.fillStyle = "rgba(255,255,255,.07)"; for (let ms = 0; ms <= dur; ms += step) c.fillRect(X(ms), 0, 1, H);
+    }
+    tlctx.setTransform(1, 0, 0, 1, 0, 0); tlctx.clearRect(0, 0, tlCanvas.width, tlCanvas.height); tlctx.drawImage(tlBase, 0, 0);
+    tlctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const x = X(clock.t); tlctx.fillStyle = "#8b80f9"; tlctx.fillRect(x - 1, 0, 2, H);
+    tlctx.beginPath(); tlctx.moveTo(x - 5, 0); tlctx.lineTo(x + 5, 0); tlctx.lineTo(x, 6); tlctx.fill();
+  };
+  const tlMs = e => { const r = tlCanvas.getBoundingClientRect(), x = e.clientX - r.left; return {x, ms: clamp((x - LBL) / (r.width - LBL), 0, 1) * dur, inPlot: x >= LBL}; };
+  tlCanvas.onpointerdown = e => { const p = tlMs(e); if (!p.inPlot) return; tlCanvas.setPointerCapture(e.pointerId); clock.seek(p.ms); };
+  tlCanvas.onpointermove = e => { const p = tlMs(e); if (e.buttons && p.inPlot) clock.seek(p.ms);
+    tlTip.hidden = !p.inPlot; if (p.inPlot) { const ev = S.events.find(v => Math.abs(v.t_ms - p.ms) < dur / 120); tlTip.style.left = p.x + "px"; tlTip.textContent = fmtClock(p.ms) + (ev ? ` · ${ev.event}` : ""); } };
+  tlCanvas.onpointerleave = () => { tlTip.hidden = true; };
+  grid.appendChild(p3.el);
+
+  // 4. joint states ---------------------------------------------------------------------
+  const p4 = panel(4, "joints", "Joint states", `${m.joints.length - 1} joints + gripper`);
+  p4.el.style.gridColumn = "span 3"; p4.body.classList.add("scroll");
+  let unit = "deg";
+  p4.actions.append(seg([["deg", "Degrees"], ["rad", "Radians"]], unit, v => { unit = v; lastJ = -1; }));
+  let lastJ = -1;
+  const drawJoints = i => {
+    if (i === lastJ) return; lastJ = i;
+    const q = S.q[i], qd = S.qd[i], ef = S.effort[i];
+    const cv = (v, k) => k === 5 ? `${v.toFixed(1)}%` : unit === "deg" ? `${v >= 0 ? " " : ""}${v.toFixed(1)}°` : `${v >= 0 ? " " : ""}${(v * Math.PI / 180).toFixed(3)}`;
+    p4.body.innerHTML = `<table class="vtab"><thead><tr><th>#</th><th>Joint</th><th>Position</th><th>${unit === "deg" ? "°/s" : "rad/s"}</th><th>Effort N·m</th><th>Δ start</th><th style="text-align:left">Range</th></tr></thead><tbody>
+      ${m.joints.map((j, k) => { const pos = clamp((q[k] - j.min) / (j.max - j.min), 0, 1);
+        const vel = k === 5 ? `${qd[k].toFixed(0)}%/s` : unit === "deg" ? qd[k].toFixed(0) : (qd[k] * Math.PI / 180).toFixed(2);
+        return `<tr><td class="n">${k}</td><td class="name"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;background:${Math.abs(qd[k]) > 2 ? "#4cc38a" : "#555a6e"}"></span>${j.name}</td>
+          <td>${cv(q[k], k)}</td><td style="color:${Math.abs(qd[k]) > 90 ? "#8b80f9" : ""}">${vel}</td><td>${ef[k].toFixed(3)}</td><td class="n">${k === 5 ? "—" : (q[k] - S.q[0][k]).toFixed(1) + "°"}</td>
+          <td><div class="rng"><i style="left:calc(${pos * 100}% - 1px);background:${pos < 0.05 || pos > 0.95 ? "#f2605b" : "#8b80f9"}"></i></div></td></tr>`; }).join("")}</tbody></table>
+      <div class="v-note">${unit === "deg" ? "Degrees" : "Radians"} as commanded by the policy and read back from the servos. Range = position within the joint's limits (red near a limit).</div>`;
+  };
+  grid.appendChild(p4.el);
+
+  // 5. gripper force & tactile -------------------------------------------------------------------
+  const p5 = panel(5, "tactile", "Gripper force & tactile", "wrist F/T · fingertip pads");
+  p5.el.style.gridColumn = "span 3"; p5.body.classList.add("scroll");
+  const tmax = Math.max(1e-6, ...S.tactile.map(a => Math.max(...a)));
+  let lastT = -1;
+  const drawTactile = i => {
+    if (i === lastT) return; lastT = i;
+    const f = S.ft[i], T = m.taxels, holding = i / (N - 1) > R.holding[0] && i / (N - 1) < R.holding[1];
+    const bar = (v, max, col) => { const p = clamp(v / max, -1, 1) * 50; return `<div class="bar"><i style="left:${p < 0 ? 50 + p : 50}%;width:${Math.abs(p)}%;background:${col}"></i></div>`; };
+    const pad = k => `<div class="pad"><div class="cap">${k ? "Right" : "Left"} fingertip</div>${Array.from({length: T}, (_, y) => `<div class="row">${Array.from({length: T}, (_, x) => {
+      const v = S.tactile[i][k * T * T + y * T + x], l = v / tmax; return `<span style="background:${heat(l)};color:${l > 0.55 ? "#140a02" : "#cfd2de"}">${(v * 10).toFixed(0)}</span>`; }).join("")}</div>`).join("")}</div>`;
+    p5.body.innerHTML = `<div class="ft">${[["Fx", f[0], 6, "N"], ["Fy", f[1], 6, "N"], ["Fz", f[2], 6, "N"], ["Tx", f[3], 0.08, "N·m"], ["Ty", f[4], 0.08, "N·m"], ["Tz", f[5], 0.08, "N·m"]]
+      .map(([l, v, mx, u], k) => `<span class="lbl">${l}</span>${bar(v, mx, k < 3 ? "#f0b429" : "#5aa9f8")}<span class="val">${v.toFixed(k < 3 ? 2 : 3)}</span>`).join("")}</div>
+      <div class="pads">${pad(0)}${pad(1)}<div class="grip"><div>Gripper<b>${S.gripper[i].toFixed(0)}% open</b></div>
+        <div>State<b style="color:${holding ? "#4cc38a" : "#8d92a6"}">${holding ? "Holding" : "Empty"}</b></div><div>Part<b>${(m.streams.scene.mass_kg * 1000).toFixed(0)} g</b></div></div></div>
+      <div class="v-note">Force/torque at the wrist (− Fz = load pulling down). Pads: pressure per taxel, shaded against the peak in this episode.</div>`;
+  };
+  grid.appendChild(p5.el);
+
+  // 6. workflow ---------------------------------------------------------------------------------
+  const p6 = panel(6, "workflow", "Workflow", "what this episode was recorded for");
+  p6.el.style.gridColumn = "span 3"; p6.body.classList.add("scroll");
+  const steps = (m.skill.instructions || "").split(/\r?\n/).map(l => l.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, "").trim()).filter(Boolean);
+  const evT = n => (S.events.find(e => e.event === n) || {}).t_ms ?? dur;
+  const stepTimes = [Math.min(evT("approach"), 1000), evT("approach"), evT("touch"), evT("grasp"), evT("lift"), evT("carry"), evT("release"), dur + 1];
+  let lastW = -2;
+  const drawWorkflow = () => {
+    const cur = stepTimes.findIndex(t => clock.t < t);
+    const k = cur < 0 ? steps.length : cur;
+    if (k === lastW) return; lastW = k;
+    p6.body.innerHTML = `<div class="wf"><div class="wf-f"><div><span>Use case</span><b>${esc(m.skill.group ? m.skill.group.title : m.skill.category)}</b></div><div><span>Skill</span><b>${esc(m.skill.name)}</b></div>
+        <div><span>Robot model</span><b>${esc(m.robot.model)}</b></div><div><span>Inference</span><b>${m.credits ? `${m.credits} credit${m.credits === 1 ? "" : "s"}` : "—"}${m.task_id ? ` · ${esc(m.task_id)}` : ""}</b></div></div>
+      ${m.skill.summary ? `<p>${esc(m.skill.summary)}</p>` : ""}
+      <div class="wf-cap">Process given to the robot</div>
+      <ol>${steps.map((s, i) => `<li class="${i < k ? "done" : i === k ? "now" : ""}"><i>${i < k ? "✓" : i + 1}</i><span>${esc(s)}</span></li>`).join("")}</ol></div>`;
+  };
+  grid.appendChild(p6.el);
+
+  // 7. microphone ---------------------------------------------------------------------------------
+  const p7 = panel(7, "audio", "Microphone", "robot mic · servo & gripper sounds");
+  p7.el.style.gridColumn = "span 3";
+  p7.body.innerHTML = `<div class="mic"><canvas></canvas><div class="mic-foot"><span>Level</span><div class="mic-lvl"><i></i></div><span class="mic-db mono">—</span></div></div>`;
+  const micCanvas = p7.body.querySelector("canvas"), mctx = micCanvas.getContext("2d"), lvl = p7.body.querySelector(".mic-lvl i"), db = p7.body.querySelector(".mic-db");
+  let pcm = null, peaks = null, audio = null, muted = true;
+  const muteBtn = document.createElement("button"); muteBtn.className = "vp-x"; muteBtn.textContent = "🔇 Muted"; muteBtn.title = "Play the robot's microphone";
+  muteBtn.onclick = () => { muted = !muted; muteBtn.textContent = muted ? "🔇 Muted" : "🔊 On"; if (audio) { audio.muted = muted; if (muted) audio.pause(); } };
+  p7.actions.append(muteBtn);
+  fetch(`/api/episodes/${encodeURIComponent(m.id)}/audio.wav`, {headers: token ? {Authorization: "Bearer " + token} : {}}).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)))
+    .then(buf => {
+      if (!root.isConnected) return;
+      pcm = new Int16Array(buf, 44, (buf.byteLength - 44) >> 1);
+      const B = 600; peaks = new Float32Array(B);
+      for (let b = 0; b < B; b++) { let mx = 0; const a = Math.floor(b * pcm.length / B), z = Math.floor((b + 1) * pcm.length / B); for (let i = a; i < z; i += 4) mx = Math.max(mx, Math.abs(pcm[i])); peaks[b] = mx / 32768; }
+      const url = URL.createObjectURL(new Blob([buf], {type: "audio/wav"}));
+      audio = new Audio(url); audio.muted = muted; audio.preload = "auto";
+      cleanups.push(() => { audio.pause(); URL.revokeObjectURL(url); });
+    }).catch(() => { p7.body.innerHTML = `<div class="v-empty">No microphone audio in this recording.</div>`; });
+  const drawMic = () => {
+    if (!peaks || !micCanvas.isConnected) return;
+    const [W, H] = fitCanvas(micCanvas, mctx); if (!W || !H) return;
+    mctx.clearRect(0, 0, W, H);
+    const px = clock.t / dur * W;
+    for (let x = 0; x < W; x++) { const v = peaks[Math.floor(x / W * peaks.length)], h = Math.max(1, v * (H - 10));
+      mctx.fillStyle = x < px ? "#5aa9f8" : "rgba(90,169,248,.35)"; mctx.fillRect(x, H / 2 - h / 2, 1, h); }
+    mctx.fillStyle = "#8b80f9"; mctx.fillRect(px - 1, 0, 2, H);
+    const s = Math.floor(clock.t / 1000 * m.audio.rate); let sum = 0, c = 0;
+    for (let i = Math.max(0, s - 800); i < Math.min(pcm.length, s + 800); i++, c++) sum += pcm[i] * pcm[i];
+    const rms = c ? Math.sqrt(sum / c) / 32768 : 0, dB = rms ? 20 * Math.log10(rms) : -90;
+    lvl.style.width = clamp((dB + 60) / 60 * 100, 0, 100) + "%"; db.textContent = `${dB.toFixed(0)} dBFS`;
+    if (audio) {   // keep the sound on the shared clock
+      if (clock.playing && !muted) {
+        audio.playbackRate = clamp(clock.rate, 0.25, 4);
+        if (Math.abs(audio.currentTime - clock.t / 1000) > 0.2) audio.currentTime = clock.t / 1000;
+        if (audio.paused) audio.play().catch(() => {});
+      } else if (!audio.paused) audio.pause();
+    }
+  };
+  micCanvas.onpointerdown = e => { const r = micCanvas.getBoundingClientRect(); clock.seek((e.clientX - r.left) / r.width * dur); };
+  grid.appendChild(p7.el);
+
+  // expand any panel to fill the screen
+  grid.addEventListener("click", e => {
+    const b = e.target.closest("[data-expand]"); if (!b) return;
+    const el = b.closest(".vp"), big = !el.classList.contains("big");
+    grid.querySelectorAll(".vp.big").forEach(x => { x.classList.remove("big"); x.querySelector("[data-expand]").textContent = "⤢"; });
+    if (big) { el.classList.add("big"); b.textContent = "⤡"; view.expanded = el; } else view.expanded = null;
+    tlKey = "";
+  });
+
+  // player bar -----------------------------------------------------------------------------------------
+  const bar = root.querySelector(".epv-bar");
+  bar.innerHTML = `<div class="scrub"><div class="trk"><i class="loop" style="background:rgba(90,169,248,.45)"></i><i class="played" style="background:var(--v-accent)"></i></div>
+      ${S.events.map(e => `<div class="ev" style="left:${e.t_ms / dur * 100}%" title="${esc(PHASES[e.event] || e.event)}"></div>`).join("")}<div class="knob"></div><div class="tip" hidden></div></div>
+    <div class="ctl"><button class="epv-btn" data-k="back" title="Back 5 s (←)">⏪</button><button class="epv-btn" data-k="prev" title="Previous frame (,)">◀</button>
+      <button class="play" data-k="play" title="Play / pause (space)">▶</button>
+      <button class="epv-btn" data-k="next" title="Next frame (.)">▶</button><button class="epv-btn" data-k="fwd" title="Forward 5 s (→)">⏩</button>
+      <span class="time"></span><span class="phase" style="margin-left:12px;color:var(--v-muted)"></span>
+      <div class="r"><div style="position:relative"><button class="epv-btn" data-k="speed" title="Playback speed (J / L)" style="font-family:var(--mono);font-weight:700">1×</button></div>
+        <button class="epv-btn" data-k="loop" title="A–B loop: set start">⟲</button>
+        <button class="epv-btn on" data-k="overlay" title="Tracker overlay (O)">⌖</button>
+        <span class="lay"></span>
+        <button class="epv-btn" data-k="fs" title="Full screen (F)">⛶</button></div></div>`;
+  const scrub = bar.querySelector(".scrub"), played = bar.querySelector(".played"), knob = bar.querySelector(".knob"), tip = bar.querySelector(".tip"), loopEl = bar.querySelector(".loop");
+  const playBtn = bar.querySelector('[data-k=play]'), timeEl = bar.querySelector(".time"), phaseEl = bar.querySelector(".phase"), speedBtn = bar.querySelector('[data-k=speed]'), loopBtn = bar.querySelector('[data-k=loop]');
+  const barOverlay = bar.querySelector('[data-k=overlay]');
+  const barLayout = seg([["head", "H"], ["both", "H+W"], ["wrist", "W"]], view.layout, v => { view.layout = v; layoutSeg.set(v); });
+  bar.querySelector(".lay").appendChild(barLayout);
+  let loopStart = null;
+  const scrubMs = e => { const r = scrub.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width, 0, 1) * dur; };
+  scrub.onpointerdown = e => { scrub.setPointerCapture(e.pointerId); clock.seek(scrubMs(e)); };
+  scrub.onpointermove = e => { const ms = scrubMs(e); if (e.buttons) clock.seek(ms); tip.hidden = false; tip.style.left = ms / dur * 100 + "%"; tip.textContent = fmtClock(ms); };
+  scrub.onpointerleave = () => { tip.hidden = true; };
+  const stepFrame = d => { clock.playing = false; clock.seek((Math.round(clock.t / 1000 * HZ) + d) * 1000 / HZ); };
+  const setRate = r => { clock.rate = r; speedBtn.textContent = `${r}×`; };
+  const fullscreen = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen && root.requestFullscreen().catch(() => {});
+  const toggleOverlay = () => { view.overlay = !view.overlay; overlaySeg.set(view.overlay ? "on" : "off"); barOverlay.classList.toggle("on", view.overlay); };
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    const k = b.dataset.k;
+    if (k === "play") clock.toggle();
+    else if (k === "back") clock.seek(clock.t - 5000);
+    else if (k === "fwd") clock.seek(clock.t + 5000);
+    else if (k === "prev") stepFrame(-1);
+    else if (k === "next") stepFrame(1);
+    else if (k === "overlay") toggleOverlay();
+    else if (k === "fs") fullscreen();
+    else if (k === "loop") {
+      if (clock.loop) { clock.loop = null; loopStart = null; loopBtn.title = "A–B loop: set start"; loopBtn.classList.remove("on"); }
+      else if (loopStart == null) { loopStart = clock.t; loopBtn.title = "A–B loop: set end"; loopBtn.classList.add("on"); }
+      else { clock.loop = [Math.min(loopStart, clock.t), Math.max(loopStart, clock.t)]; loopStart = null; loopBtn.title = "Clear the A–B loop"; }
+    } else if (k === "speed") {
+      const wrap = b.parentElement, menu = wrap.querySelector(".speed-menu");
+      if (menu) return menu.remove();
+      wrap.insertAdjacentHTML("beforeend", `<div class="speed-menu">${SPEEDS.map(s => `<button data-speed="${s}" class="${s === clock.rate ? "on" : ""}">${s}×</button>`).join("")}</div>`);
+    }
+  });
+  bar.addEventListener("click", e => { const s = e.target.closest("[data-speed]"); if (s) { setRate(Number(s.dataset.speed)); s.parentElement.remove(); } });
+
+  const onKey = e => {
+    if (!root.isConnected || e.target.closest("input,select,textarea")) return;
+    const k = e.key;
+    if (k === "Escape") { if (view.expanded) { view.expanded.querySelector("[data-expand]").click(); } else if (!document.fullscreenElement) close(); e.preventDefault(); return; }
+    if (k === " " || k === "k" || k === "K") { if (k === " " || clock.playing) clock.toggle(); }
+    else if (k === "ArrowLeft") clock.seek(clock.t - (e.shiftKey ? 1000 : 5000));
+    else if (k === "ArrowRight") clock.seek(clock.t + (e.shiftKey ? 1000 : 5000));
+    else if (k === ",") stepFrame(-1);
+    else if (k === ".") stepFrame(1);
+    else if (k === "j" || k === "J") setRate(SPEEDS[Math.max(0, SPEEDS.indexOf(clock.rate) - 1)] ?? 1);
+    else if (k === "l" || k === "L") { setRate(SPEEDS[Math.min(SPEEDS.length - 1, SPEEDS.indexOf(clock.rate) + 1)] ?? 1); if (!clock.playing) clock.toggle(); }
+    else if (k === "f" || k === "F") fullscreen();
+    else if (k === "o" || k === "O") toggleOverlay();
+    else if (k === "Home") clock.seek(0);
+    else if (k === "End") clock.seek(dur);
+    else return;
+    e.preventDefault();
+  };
+  window.addEventListener("keydown", onKey, true); cleanups.push(() => window.removeEventListener("keydown", onKey, true));
+
+  // one frame loop drives every panel
+  let lastSample = -1, lastUi = 0;
+  clock.on(c => {
+    if (document.hidden) return;
+    const f = idx(), i = Math.round(f);
+    pose(R, m, f);
+    drawRobot(); drawCams(); drawTimeline(); drawMic();
+    const now = performance.now();
+    if (i !== lastSample && now - lastUi > 60) { lastSample = i; lastUi = now; drawJoints(i); drawTactile(i); }
+    drawWorkflow();
+    played.style.width = c.t / dur * 100 + "%"; knob.style.left = c.t / dur * 100 + "%";
+    if (c.loop) { loopEl.style.left = c.loop[0] / dur * 100 + "%"; loopEl.style.width = (c.loop[1] - c.loop[0]) / dur * 100 + "%"; } else loopEl.style.width = "0";
+    playBtn.textContent = c.playing ? "⏸" : "▶";
+    timeEl.innerHTML = `${fmtClock(c.t)} <span>/ ${fmtClock(dur)} · #${i}</span>`;
+    const ph = phaseAt(c.t); const label = PHASES[ph.event] || ph.event;
+    if (phaseEl.textContent !== label) { phaseEl.textContent = label; phaseTag.textContent = label; }
+  });
+  drawJoints(0); drawTactile(0);
+  clock.playing = true;
+}
+window.EpisodeViewer = {open, close: () => current && current.close()};
+window.dispatchEvent(new Event("viewer-ready"));
 </script>
 
 <script type="module">
