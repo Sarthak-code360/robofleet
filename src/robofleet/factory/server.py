@@ -36,6 +36,15 @@
                                              "document_id", "deliver_to", "approve_each_job"}
     POST   /api/runs/<id>/pause|resume|stop
 
+    Data collection (one recorded episode per robot task)
+    GET    /api/episodes                     episode list (robot, model, skill, duration, ...)
+    GET    /api/episodes/<id>/manifest       episode + every stream on one clock (joints, gripper, force, tactile)
+    GET    /api/episodes/<id>/audio.wav      robot microphone, 16 kHz mono
+
+    Inference credits
+    POST   /api/credits                      {"per_task", "default_balance", "low_balance"}
+    POST   /api/credits/<robot_id>|*         {"add": n} top up, or {"balance": n} set it (* = every robot)
+
     Documents (reference PDFs for work orders)
     POST   /api/documents                    raw PDF body, header X-Filename
     GET    /api/documents/<id>               the PDF
@@ -88,6 +97,11 @@ ROUTES = [
     ("POST", re.compile(r"^/api/chat$"), "chat"),
     ("POST", re.compile(r"^/api/runs$"), "start_run"),
     ("POST", re.compile(rf"^/api/runs/{ID}/(pause|resume|stop)$"), "run_action"),
+    ("GET", re.compile(r"^/api/episodes$"), "episodes"),
+    ("GET", re.compile(rf"^/api/episodes/{ID}/manifest$"), "episode_manifest"),
+    ("GET", re.compile(rf"^/api/episodes/{ID}/audio\.wav$"), "episode_audio"),
+    ("POST", re.compile(r"^/api/credits$"), "credit_settings"),
+    ("POST", re.compile(r"^/api/credits/(\*|[\w.-]+)$"), "top_up"),
     ("POST", re.compile(r"^/api/documents$"), "add_document"),
     ("GET", re.compile(rf"^/api/documents/{ID}$"), "get_document"),
     ("DELETE", re.compile(rf"^/api/documents/{ID}$"), "remove_document"),
@@ -175,6 +189,8 @@ def make_server(factory: Factory, host: str = "127.0.0.1", port: int = 8080, tok
                     if jpeg is None or (age is not None and age > 20):
                         return self._send(503, {"error": error or "connecting to the camera…"})
                     return self._send(200, jpeg, "image/jpeg", {"X-Frame-Age": f"{age:.1f}"})
+                if name == "episode_audio":
+                    return self._send(200, factory.episodes.audio(arg), "audio/wav")
                 if name == "showcase":
                     model = factory.showcase_path()
                     if model is None:
@@ -217,6 +233,10 @@ def make_server(factory: Factory, host: str = "127.0.0.1", port: int = 8080, tok
                                                         body.get("robot_id") or None, body.get("document_id") or None,
                                                         body.get("print_file") or None),
                     "start_run": lambda: factory.start_run(body),
+                    "episodes": lambda: {"episodes": factory.episodes.list()},
+                    "episode_manifest": lambda: factory.episodes.manifest(arg),
+                    "credit_settings": lambda: factory.update_credit_settings(body),
+                    "top_up": lambda: factory.top_up(arg, body),
                     "run_action": lambda: factory.set_run_status(arg, match.group(2)),
                 }
                 return self._send(200, handlers[name]())
