@@ -487,6 +487,25 @@ class ShowcaseTest(unittest.TestCase):
             httpd.shutdown()
             httpd.server_close()
 
+    def test_humanoid_model_is_served_and_the_fleet_is_humanoid(self):
+        glb = Path(__file__).parent.parent / "src/robofleet/factory/static/models/humanoid.glb"
+        self.assertEqual(glb.read_bytes()[:4], b"glTF")
+        factory = load_factory(EXAMPLE, simulate_machines=True)
+        self.assertTrue(all(r["model"] == "Humanoid v1.1" and r["kind"] == "humanoid" for r in factory.robots.values()))
+        httpd = make_server(factory, "127.0.0.1", 0)
+        url = f"http://127.0.0.1:{httpd.server_address[1]}"
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            with urllib.request.urlopen(url + "/static/models/humanoid.glb") as r:
+                self.assertEqual((r.headers["Content-Type"], r.read(4)), ("model/gltf-binary", b"glTF"))
+            with urllib.request.urlopen(url + "/") as r:
+                page = r.read().decode()
+            self.assertIn('data-tab="activity"', page)
+            self.assertIn("/static/models/humanoid.glb", page)
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
     def test_example_points_at_the_rocket_model(self):
         factory = load_factory(EXAMPLE, simulate_machines=True)
         self.assertTrue(factory.showcase["path"].endswith("model/rocket_assembly.glb"))

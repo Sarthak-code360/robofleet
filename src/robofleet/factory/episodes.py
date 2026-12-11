@@ -239,7 +239,7 @@ class EpisodeStore:
                 "id": eid, "created": round(created or time.time(), 1), "duration_s": round(duration_s, 1),
                 "seed": random.randrange(1, 2**31), "ok": ok, "source": "simulated",
                 "robot": {"id": robot["id"], "name": robot.get("name") or robot["id"],
-                          "model": robot.get("model") or ("Mobile manipulator + SO-101 arm" if mobile else "SO-101"),
+                          "model": robot.get("model") or "Humanoid v1.1",
                           "kind": robot.get("kind", "other")},
                 "task_id": (task or {}).get("id"), "skill": skill_for(task, robot),
                 "frames": int(duration_s * RATE_HZ), "credits": round(credits, 2),

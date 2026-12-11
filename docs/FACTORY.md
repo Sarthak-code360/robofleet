@@ -97,7 +97,7 @@ each task. The command gets the task's text, so the robot's own model can carry 
 ```sh
 # on the robot's computer, inside the so101-vlm-agent folder
 export ROBOFLEET_SERVER=http://<factory-computer-ip>:8080
-robofleet robot run --id RBT-001 --name "SO-101 Robotic Arm" --zone "Final Assembly" \
+robofleet robot run --id RBT-001 --name "Humanoid 01" --zone "Final Assembly" \
   --exec 'bash real/run_fast.sh {instruction}'
 ```
 
@@ -181,6 +181,25 @@ live or simulated, its state and files, and the robots and production runs.
 progress, offline, or holding a part) and asks for the model. Attach the sliced `.gcode.3mf` with 📎 (it is stored
 on the printer) and send. If the printer is connected and free, it prints right away; otherwise StarForge says why.
 
+## Activity: the robot episode viewer
+
+The **Activity** tab shows one recorded robot episode on one screen, like a control-room wall, in the Starforge
+look: robot cameras (head and wrist), the 3D robot model, the synchronized sensor timeline, joint states, gripper
+force and tactile pads, the workflow, and the microphone, all on one playback clock (play, scrub, speed, A–B loop,
+frame step; keys: space, ← →, `,` `.`, J/L, F for full screen, Esc to shrink an expanded panel). Pick any episode
+at the top right.
+
+The robot is the **Humanoid v1.1** (`src/robofleet/factory/static/models/humanoid.glb`). To update it from a new CAD
+export:
+
+```sh
+pip install numpy trimesh fast-simplification
+python scripts/humanoid_to_glb.py "Humanoid v1.1.obj" src/robofleet/factory/static/models/humanoid.glb 300000
+```
+
+The script splits the model into head, upper arms, forearms and hands by position and hangs them on shoulder,
+elbow and wrist joints. Add `--debug-colours` to check the split.
+
 ## Operations dashboard
 
 `robofleet factory serve` serves the dashboard at `http://<host>:8080/`.
@@ -248,7 +267,7 @@ the browser. Robots and machines from the factory file are shown as *factory fil
     {"id": "ASSY-1", "name": "Final Assembly Station", "type": "assembly_station", "driver": "simulated",
      "zone": "Final Assembly", "cycle_seconds": 30, "files": ["rocket_final_assembly"]}
   ],
-  "robots": [{"id": "RBT-001", "name": "SO-101 Robotic Arm", "home_zone": "Final Assembly"}]
+  "robots": [{"id": "RBT-001", "name": "Humanoid 01", "kind": "humanoid", "model": "Humanoid v1.1", "home_zone": "Final Assembly"}]
 }
 ```
 

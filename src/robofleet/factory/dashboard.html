@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autonomous Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap">
 <script type="importmap">{"imports": {"three": "/static/three/build/three.module.min.js", "three/addons/": "/static/three/examples/jsm/"}}</script>
 <style>
 :root{
@@ -427,10 +429,30 @@ dialog::backdrop{background:rgba(15,23,42,.35);backdrop-filter:blur(2px)}
 tr.ep-row{cursor:pointer}
 
 /* ---------- episode viewer (full screen, control-room wall) ---------- */
-.epv{--v-bg:#0e0f14;--v-surface:#171922;--v-alt:#1f2230;--v-line:#2a2e3d;--v-ink:#e8e9f0;--v-muted:#8d92a6;--v-accent:#8b80f9;--v-ok:#4cc38a;--v-warn:#f0b429;--v-bad:#f2605b;--v-info:#5aa9f8;
-  position:fixed;inset:0;z-index:60;background:var(--v-bg);color:var(--v-ink);display:flex;flex-direction:column;font-size:12.5px}
-.epv-head{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid var(--v-line);flex:none}
-.epv-head .t{font-weight:700;font-size:15px;color:#fff}.epv-head .s{color:var(--v-muted);font-size:12px}
+/* Starforge look (same as the Starforge Dashboard viewer): near-black + sand, Bebas display, Barlow body, Space Mono numbers */
+.epv{--v-bg:#050505;--v-surface:#0a0805;--v-surface-2:#120e08;--v-alt:#0d0a06;--v-line:rgba(184,156,114,.18);--v-line-strong:rgba(184,156,114,.35);
+  --v-ink:#e8e2d6;--v-muted:#9a8e7c;--v-accent:#d4b98a;--v-ok:#3ddc73;--v-warn:#e9a45b;--v-bad:#f2605b;--v-info:#7aa2ff;
+  --mono:"Space Mono",ui-monospace,Menlo,monospace;--display:"Bebas Neue","Barlow Condensed",Impact,sans-serif;
+  position:fixed;inset:0;z-index:60;color:var(--v-ink);display:flex;flex-direction:column;font:13px/1.45 Barlow,Inter,system-ui,sans-serif;
+  background-color:var(--v-bg);
+  background-image:linear-gradient(rgba(184,156,114,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(184,156,114,.045) 1px,transparent 1px);
+  background-size:48px 48px}
+.epv.embedded{position:absolute;inset:0;z-index:auto}
+.epv.embedded .vp.big{position:absolute;inset:8px}
+.epv ::selection{background:#1e170e}
+.epv-brand{font-family:var(--display);font-size:15px;letter-spacing:.18em;color:var(--v-accent);text-transform:uppercase;white-space:nowrap}
+.epv-pick{max-width:min(420px,40vw);padding:6px 10px;border-radius:6px;border:1px solid var(--v-line);background:var(--v-surface);color:var(--v-ink);font:12.5px Barlow,Inter,sans-serif}
+.epv-fs{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--v-line);background:var(--v-surface);color:var(--v-ink);font:600 12px Barlow,Inter,sans-serif;cursor:pointer}
+.epv-fs:hover{background:var(--v-alt);border-color:var(--v-line-strong)}
+#view-activity.active{position:fixed;left:0;right:0;bottom:0;top:var(--topbar-h,72px);z-index:15}
+#activity-host{position:absolute;inset:0;background:#050505}
+.act-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#9a8e7c;font:14px Barlow,Inter,sans-serif;padding:24px;
+  background-image:linear-gradient(rgba(184,156,114,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(184,156,114,.045) 1px,transparent 1px);background-size:48px 48px}
+.act-empty h2{font:400 34px "Bebas Neue",Impact,sans-serif;letter-spacing:.06em;color:#e8e2d6;margin:0 0 6px}
+.act-empty b{color:#d4b98a;font-weight:600}
+.epv-head{display:flex;align-items:center;gap:14px;padding:9px 14px;border-bottom:1px solid var(--v-line);flex:none;background:var(--v-surface-2)}
+.epv-head .t{font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:.04em;line-height:1.05;color:var(--v-ink);text-transform:uppercase}
+.epv-head .s{color:var(--v-muted);font-size:12px}
 .epv-head .chip{border-color:var(--v-line);color:var(--v-muted)}
 .epv-x{margin-left:auto;display:flex;gap:6px}
 .epv-btn{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 9px;border-radius:8px;border:1px solid transparent;background:none;color:rgba(255,255,255,.85);cursor:pointer;font-size:14px}
@@ -438,19 +460,19 @@ tr.ep-row{cursor:pointer}
 .epv-btn.on{color:var(--v-accent)}
 .epv-grid{flex:1;min-height:0;display:grid;gap:8px;padding:8px;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
 @media (max-width:1100px){.epv-grid{grid-template-rows:none;grid-auto-rows:320px;overflow-y:auto}.epv-grid>.vp{grid-column:1/-1 !important}}
-.vp{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--v-line);border-radius:12px;background:var(--v-surface)}
+.vp{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--v-line);border-radius:10px;background:var(--v-surface);box-shadow:0 0 0 1px rgba(184,156,114,.04),0 12px 40px -16px rgba(0,0,0,.9)}
 .vp.big{position:fixed;inset:12px;z-index:70;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .vp-h{display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 10px;border-bottom:1px solid var(--v-line);flex:none}
-.vp-h h3{margin:0;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.vp-h h3{margin:0;font-family:var(--display);font-size:16px;line-height:1;letter-spacing:.09em;text-transform:uppercase;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .vp-h h3 b{color:var(--v-accent)}
-.vp-h h3 small{margin-left:6px;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--v-muted);font-weight:400}
+.vp-h h3 small{margin-left:7px;font-family:Barlow,Inter,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--v-muted);font-weight:400}
 .vp-a{margin-left:auto;display:flex;align-items:center;gap:4px;flex:none}
 .vp-b{position:relative;flex:1;min-height:0}
 .vp-b.scroll{overflow:auto}
 .vp-b canvas{display:block}
 .vseg{display:flex;border:1px solid var(--v-line);background:var(--v-alt);border-radius:6px;padding:2px;font-size:10.5px;font-weight:600}
 .vseg button{border:0;background:none;color:var(--v-muted);padding:2px 7px;border-radius:4px;cursor:pointer}
-.vseg button.on{background:var(--v-accent);color:#0e0f14}
+.vseg button.on{background:var(--v-accent);color:#050505}
 .vseg button:disabled{opacity:.3;cursor:default}
 .vp-x{border:0;background:none;color:var(--v-muted);cursor:pointer;padding:3px 5px;border-radius:5px;font-size:13px;line-height:1}
 .vp-x:hover{background:var(--v-alt);color:#fff}
@@ -486,28 +508,28 @@ tr.ep-row{cursor:pointer}
 .wf p{margin:0;color:var(--v-muted);line-height:1.5}
 .wf ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
 .wf li{display:flex;gap:9px;line-height:1.45}
-.wf li i{flex:none;width:19px;height:19px;border-radius:50%;background:rgba(139,128,249,.18);color:var(--v-accent);font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center}
-.wf li.now{color:#fff}.wf li.now i{background:var(--v-accent);color:#0e0f14}
+.wf li i{flex:none;width:19px;height:19px;border-radius:50%;background:rgba(212,185,138,.16);color:var(--v-accent);font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.wf li.now{color:var(--v-ink)}.wf li.now i{background:var(--v-accent);color:#050505}
 .wf li.done{color:var(--v-muted)}
 .wf-cap{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--v-muted);font-weight:600}
 .mic{position:absolute;inset:0;display:flex;flex-direction:column}
 .mic canvas{flex:1;min-height:0;width:100%;cursor:crosshair}
 .mic-foot{display:flex;gap:10px;align-items:center;padding:6px 10px;border-top:1px solid var(--v-line);color:var(--v-muted);font-size:11px}
 .mic-lvl{flex:1;height:6px;border-radius:3px;background:var(--v-alt);overflow:hidden}.mic-lvl i{display:block;height:100%;background:var(--v-ok)}
-.epv-bar{flex:none;border-top:1px solid var(--v-line);background:#0a0b0f;padding:8px 12px 10px}
+.epv-bar{flex:none;border-top:1px solid var(--v-line);background:#0d0c0a;padding:8px 12px 10px}
 .scrub{position:relative;height:20px;cursor:pointer;user-select:none}
 .scrub .trk{position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
 .scrub .trk i{position:absolute;top:0;bottom:0;left:0}
 .scrub .ev{position:absolute;top:50%;width:2px;height:12px;transform:translate(-1px,-50%);background:rgba(255,255,255,.65)}
-.scrub .knob{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--v-accent);border:2px solid #000}
+.scrub .knob{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--v-accent);border:2px solid #050505}
 .scrub .tip{position:absolute;top:-24px;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;font:11px var(--mono);padding:2px 6px;border-radius:4px;pointer-events:none;white-space:nowrap}
 .ctl{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap}
-.ctl .play{width:40px;height:40px;border-radius:50%;border:0;background:var(--v-accent);color:#0e0f14;cursor:pointer;font-size:16px;display:grid;place-items:center}
+.ctl .play{width:40px;height:40px;border-radius:50%;border:0;background:var(--v-accent);color:#050505;cursor:pointer;font-size:16px;display:grid;place-items:center}
 .ctl .time{font-family:var(--mono);margin-left:8px;color:rgba(255,255,255,.85)}.ctl .time span{color:rgba(255,255,255,.45)}
 .ctl .r{margin-left:auto;display:flex;align-items:center;gap:4px}
-.speed-menu{position:absolute;bottom:44px;right:0;background:#1b1d27;border:1px solid var(--v-line);border-radius:10px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;z-index:5}
+.speed-menu{position:absolute;bottom:44px;right:0;background:#120e08;border:1px solid var(--v-line);border-radius:10px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;z-index:5}
 .speed-menu button{border:0;background:rgba(255,255,255,.06);color:#fff;border-radius:6px;padding:5px 9px;font:12px var(--mono);cursor:pointer}
-.speed-menu button.on{background:var(--v-accent);color:#0e0f14}
+.speed-menu button.on{background:var(--v-accent);color:#050505}
 .epv-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--v-muted);font-size:14px}
 </style>
 </head>
@@ -526,6 +548,7 @@ tr.ep-row{cursor:pointer}
       <button class="tab active" data-tab="production">Production</button>
       <button class="tab" data-tab="overview">Overview<span class="count" id="count-approvals" hidden></span></button>
       <button class="tab" data-tab="data">Data Collection</button>
+      <button class="tab" data-tab="activity">Activity</button>
     </nav>
     <div class="top-right">
       <span class="chip status-pill"><span class="dot" id="live-dot"></span><span id="live-text">Connecting</span></span>
@@ -629,6 +652,9 @@ tr.ep-row{cursor:pointer}
   </section>
 
   <!-- ================= DATA COLLECTION ================= -->
+  <!-- ================= ACTIVITY: the full-screen robot episode viewer (Starforge look) ================= -->
+  <section class="view" id="view-activity"><div id="activity-host"></div></section>
+
   <section class="view" id="view-data">
     <div class="grid g4" id="dc-kpis"></div>
     <div class="panel mt">
@@ -733,14 +759,14 @@ function render() {
   renderAssistantState(); syncComposers();
   const pending = S.jobs.filter(j => j.status === "awaiting_confirmation");
   const c = $("#count-approvals"); c.hidden = !pending.length; c.textContent = pending.length;
-  ({production: renderProduction, overview: renderOverview, setup: renderSetup, data: renderData})[tab]();
+  ({production: renderProduction, overview: renderOverview, setup: renderSetup, data: renderData, activity: renderActivityView})[tab]();
 }
-const TABS = ["production", "overview", "setup", "data"];
+const TABS = ["production", "overview", "setup", "data", "activity"];
 let setupSub = "fleet";
 function setTab(t) {
   if (["fleet", "machines", "documents", "zones", "credits"].includes(t)) { setupSub = t; t = "setup"; }
   if (t === "chat" || t === "orders") t = "overview";
-  if (t === "activity") t = "data";
+  if (tab === "activity" && t !== "activity") { const c = window.EpisodeViewer && window.EpisodeViewer.current(); if (c && c.embedded) window.EpisodeViewer.close(); }
   if (!TABS.includes(t)) t = "production";
   tab = t; store.set("rf.tab", t);
   syncSubnav();
@@ -1397,6 +1423,34 @@ function renderData() {
     L.length ? "No episodes match the filter." : "No episodes yet. Every task a robot finishes is recorded here.");
   if ($("#dc-table").dataset.sig !== html) { $("#dc-table").innerHTML = html; $("#dc-table").dataset.sig = html; }
 }
+/* ------------------------------------------------------------------ activity (full-screen episode viewer) */
+const act = {id: null, list: [], loading: false};
+async function renderActivityView() {
+  const host = $("#activity-host");
+  const cur = window.EpisodeViewer && window.EpisodeViewer.current();
+  if ((cur && cur.embedded && cur.root.isConnected) || act.loading) return;   // already showing (or on its way)
+  act.loading = true;
+  try { act.list = (await api("/api/episodes")).episodes; }
+  catch (e) { host.innerHTML = `<div class="act-empty"><div><h2>Activity</h2>Could not load the episodes: ${esc(e.message)}</div></div>`; return; }
+  finally { act.loading = false; }
+  if (tab !== "activity") return;
+  if (!act.list.length) {
+    host.innerHTML = `<div class="act-empty"><div><h2>No robot activity yet</h2>Every robot task is recorded as an episode and replayed here.<br>
+      Start a run in <b>Production</b>, or ask <b>${esc(S.factory.assistant)}</b> to make something.</div></div>`;
+    return;
+  }
+  openActivity(act.id && act.list.some(e => e.id === act.id) ? act.id : act.list[0].id);
+}
+function openActivity(id) {
+  act.id = id;
+  const when = ts => new Date(ts * 1000).toLocaleString([], {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
+  const episodes = act.list.map(e => ({id: e.id, label: `${e.id} · ${e.robot.name} · ${e.skill.name} · ${when(e.created)}${e.ok ? "" : " · failed"}`}));
+  const go = () => window.EpisodeViewer.open(id, {token, api, esc, mount: $("#activity-host"), episodes, onPick: openActivity});
+  window.EpisodeViewer ? go() : window.addEventListener("viewer-ready", go, {once: true});
+}
+const setTopbarHeight = () => document.documentElement.style.setProperty("--topbar-h", document.querySelector(".topbar").offsetHeight + "px");
+new ResizeObserver(setTopbarHeight).observe(document.querySelector(".topbar")); setTopbarHeight();   // the bar wraps on narrow screens
+
 function openEpisode(id) {
   const go = () => window.EpisodeViewer.open(id, {token, api, esc});
   window.EpisodeViewer ? go() : window.addEventListener("viewer-ready", go, {once: true});
@@ -1644,13 +1698,14 @@ setInterval(refresh, 2000);
 // synced to one playback clock (robot version of the glove episode viewer).
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 
 const SPEEDS = [0.25, 0.5, 1, 1.5, 2, 4];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const fmtClock = ms => { const s = Math.max(0, ms) / 1000; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; };
 const heat = v => {   // 0..1 → dark blue → purple → orange → yellow
   v = clamp(v, 0, 1);
-  const stops = [[23, 25, 34], [76, 61, 170], [139, 128, 249], [240, 120, 60], [250, 220, 90]];
+  const stops = [[13, 10, 6], [74, 52, 28], [184, 156, 114], [233, 164, 91], [250, 220, 90]];
   const f = v * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(f)), t = f - i;
   const c = stops[i].map((x, k) => Math.round(x + (stops[i + 1][k] - x) * t));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -1677,98 +1732,111 @@ class Clock {
   on(f) { this.subs.add(f); return () => this.subs.delete(f); }
 }
 
-/* ------------------------------------------------------------------ robot model (SO-101 style arm, optional mobile base) */
-function buildScene(m) {
-  const {h0, l1, l2, l3} = m.arm, sc = m.streams.scene;
+/* ------------------------------------------------------------------ robot model: the Humanoid */
+// static/models/humanoid.glb is the Humanoid v1.1 CAD model split into jointed regions (scripts/humanoid_to_glb.py):
+// head, and per side arm_X_upper → arm_X_lower → hand_X hanging from shoulder, elbow and wrist pivots.
+// The right arm replays the episode's recorded joint angles, the head follows the hand, and the part is
+// picked and placed where the hand really is.
+let humanoidPromise = null;
+const loadHumanoid = () => humanoidPromise ||= new Promise((resolve, reject) =>
+  new GLTFLoader().load("/static/models/humanoid.glb", g => resolve(g.scene), undefined, e => { humanoidPromise = null; reject(e); }));
+
+async function buildScene(m) {
+  const S = m.streams, sc = S.scene, n = S.q.length;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x1a1c25);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x404458, 1.6));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(0.6, 1.4, 0.8); scene.add(sun);
-  const mat = c => new THREE.MeshStandardMaterial({color: c, roughness: 0.55, metalness: 0.08});
-  const shell = mat(0xf1f1f4), dark = mat(0x2b2f3d), accent = mat(0x8b80f9), table = mat(0x6b5a48), floor = mat(0x2a2d38);
-  const box = (w, h, d, material, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material); o.position.set(x, y, z); return o; };
-  const cyl = (r, h, material) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 28), material);
-  const drive = sc.place.base_x || 0;
+  scene.background = new THREE.Color(0x0a0805);
+  scene.add(new THREE.HemisphereLight(0xfff4e0, 0x2a2218, 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.1); sun.position.set(2, 3.5, 2.5); scene.add(sun);
+  const rim = new THREE.DirectionalLight(0xd4b98a, 0.8); rim.position.set(-2.5, 2, -2); scene.add(rim);
+  const mat = c => new THREE.MeshStandardMaterial({color: c, roughness: 0.65, metalness: 0.05});
+  scene.add(new THREE.GridHelper(10, 40, 0x3a2f20, 0x1c160e));
 
-  const grid = new THREE.GridHelper(4, 40, 0x3a3f52, 0x2a2e3d); grid.position.y = sc.mobile ? -0.45 : -0.75; scene.add(grid);
-  if (sc.mobile) {   // two work tables the robot drives between (along -Z)
-    scene.add(box(0.34, 0.45, 0.4, table, 0.2, -0.225, 0), box(0.34, 0.45, 0.4, table, 0.2, -0.225, -drive));
-  } else {
-    scene.add(box(0.7, 0.03, 0.8, table, 0.08, -0.015, 0));
-    const leg = (x, z) => scene.add(box(0.04, 0.72, 0.04, floor, x, -0.39, z));
-    leg(-0.24, -0.36); leg(-0.24, 0.36); leg(0.4, -0.36); leg(0.4, 0.36);
-  }
-  // place target marker
-  const target = new THREE.Mesh(new THREE.RingGeometry(0.025, 0.032, 32), new THREE.MeshBasicMaterial({color: 0x4cc38a, side: THREE.DoubleSide}));
-  target.rotation.x = -Math.PI / 2;
-  const pp = sc.place.pan * Math.PI / 180;
-  target.position.set(sc.place.r * Math.cos(pp), 0.001, -sc.place.r * Math.sin(pp) - drive);
-  scene.add(target);
+  const root = new THREE.Group(); scene.add(root);          // moves with the mobile base
+  const body = (await loadHumanoid()).clone(true);
+  body.rotation.y = Math.PI / 2;                              // the CAD model faces +z: face the work tables at +x
+  root.add(body);
+  const node = name => body.getObjectByName(name);
+  const R = {scene, root, body, head: node("head"), sh: node("arm_R_upper"), el: node("arm_R_lower"), hand: node("hand_R"),
+             shL: node("arm_L_upper"), elL: node("arm_L_lower"), handL: node("hand_L"), holding: sc.holding, hz: S.rate_hz,
+             ranges: [0, 4].map(k => { let lo = Infinity, hi = -Infinity; for (const q of S.q) { lo = Math.min(lo, q[k]); hi = Math.max(hi, q[k]); } return [lo, hi]; })};
+  // the recorded fingertip path (reach, height), scaled into the humanoid's workspace in front of its chest
+  const tips = S.q.map(q => armTip(m.arm, q));
+  R.tipRange = ["r", "h"].map(k => [Math.min(...tips.map(t => t[k])), Math.max(...tips.map(t => t[k]))]);
+  R.tips = tips;
+  const el = R.el.position;
+  R.L1 = el.length();                     // shoulder → elbow
+  R.L2 = 0.19 + 0.15;                     // elbow → wrist → grasp point
+  R.tip = new THREE.Object3D(); R.tip.position.set(0, -0.15, 0.035); R.hand.add(R.tip);       // grasp point in the right hand
+  R.headCam = new THREE.PerspectiveCamera(70, 16 / 9, 0.02, 30); R.headCam.position.set(0, 0.12, 0.11); R.head.add(R.headCam);
+  R.wristCam = new THREE.PerspectiveCamera(82, 16 / 9, 0.01, 30); R.wristCam.position.set(0, -0.05, 0.07); R.hand.add(R.wristCam);
+  R.headRest = R.head.quaternion.clone();
 
-  const root = new THREE.Group(); scene.add(root);   // moves with the mobile base
-  if (sc.mobile) {
-    root.add(box(0.3, 0.4, 0.32, dark, -0.07, -0.22, 0), box(0.3, 0.02, 0.32, accent, -0.07, -0.01, 0));
-    for (const [x, z] of [[-0.18, 0.17], [0.04, 0.17], [-0.18, -0.17], [0.04, -0.17]]) {
-      const w = cyl(0.05, 0.03, mat(0x111318)); w.rotation.x = Math.PI / 2; w.position.set(x, -0.4, z); root.add(w);
+  // where the hand is when it grabs and when it lets go: the tables and the part go there
+  const k0 = Math.round(sc.holding[0] * (n - 1)), k1 = Math.round(sc.holding[1] * (n - 1));
+  R.part = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.08, 0.06), mat(0xe9a45b)); scene.add(R.part);
+  pose(R, m, k0, true); R.pickPos = R.tip.getWorldPosition(new THREE.Vector3());
+  pose(R, m, k1, true); R.placePos = R.tip.getWorldPosition(new THREE.Vector3());
+  const table = (p, colour) => {
+    const top = p.y - 0.04, t = new THREE.Group();
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 0.5), mat(colour)); slab.position.y = top - 0.015; t.add(slab);
+    for (const [x, z] of [[-0.18, -0.22], [0.18, -0.22], [-0.18, 0.22], [0.18, 0.22]]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.03, top - 0.03, 0.03), mat(0x2a2218)); leg.position.set(x, (top - 0.03) / 2, z); t.add(leg);
     }
-  }
-  const base = cyl(0.05, 0.03, dark); base.position.y = 0.015; root.add(base);
-  const pan = new THREE.Group(); root.add(pan);
-  pan.add(box(0.06, h0 - 0.03, 0.055, shell, 0, 0.03 + (h0 - 0.03) / 2, 0));
-  const joint = (parent, r = 0.024) => { const j = cyl(r, 0.062, accent); j.rotation.x = Math.PI / 2; parent.add(j); };
-  const shoulder = new THREE.Group(); shoulder.position.y = h0; pan.add(shoulder); joint(shoulder);
-  shoulder.add(box(0.034, l1, 0.04, shell, 0, l1 / 2, 0));
-  const elbow = new THREE.Group(); elbow.position.y = l1; shoulder.add(elbow); joint(elbow, 0.021);
-  elbow.add(box(0.03, l2, 0.036, shell, 0, l2 / 2, 0));
-  const wrist = new THREE.Group(); wrist.position.y = l2; elbow.add(wrist); joint(wrist, 0.018);
-  const roll = new THREE.Group(); wrist.add(roll);
-  roll.add(box(0.05, 0.04, 0.034, shell, 0, 0.02, 0));
-  const jawA = box(0.008, l3 - 0.04, 0.026, dark), jawB = box(0.008, l3 - 0.04, 0.026, dark);
-  jawA.position.y = jawB.position.y = 0.04 + (l3 - 0.04) / 2; roll.add(jawA, jawB);
-  const tip = new THREE.Object3D(); tip.position.y = l3; roll.add(tip);
-  // cameras on the robot: head (on the base, looking at the work area) and wrist (between the jaws)
-  const headCam = new THREE.PerspectiveCamera(62, 16 / 9, 0.01, 10);
-  headCam.position.set(-0.2, 0.42, 0.05); root.add(headCam);
-  headCam.lookAt(new THREE.Vector3(0.18, 0, -0.02).add(root.position));
-  const wristCam = new THREE.PerspectiveCamera(78, 16 / 9, 0.005, 10);
-  wristCam.position.set(0, 0.035, 0.03); wristCam.rotation.set(Math.PI / 2, 0, 0); wristCam.rotation.order = "XYZ"; roll.add(wristCam);
-  // the part
-  const ph = sc.part_h;
-  const part = box(0.034, ph * 2, 0.034, mat(0xf08c3c)); scene.add(part);
-  // fingertip path (drawn in the 3D view only)
-  const pts = m.streams.q.map((q, i) => fk(m, q, m.streams.base[i][0]));
-  const trail = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color: 0x5aa9f8, transparent: true, opacity: 0.7}));
-  scene.add(trail);
-  const pp0 = sc.pick.pan * Math.PI / 180;
-  const pickPos = new THREE.Vector3(sc.pick.r * Math.cos(pp0), ph, -sc.pick.r * Math.sin(pp0));
-  return {scene, root, pan, shoulder, elbow, wrist, roll, jawA, jawB, tip, part, pickPos, trail, headCam, wristCam,
-          placePos: null, holding: sc.holding};
+    t.position.set(p.x + 0.17, 0, p.z); scene.add(t);   // the hand reaches over the near edge
+  };
+  table(R.pickPos, 0x6b5a48);
+  if (R.placePos.distanceTo(R.pickPos) > 0.3) table(R.placePos, 0x4a3f33);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.065, 40), new THREE.MeshBasicMaterial({color: 0x3ddc73, side: THREE.DoubleSide}));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(R.placePos.x, R.placePos.y - 0.039, R.placePos.z); scene.add(ring);
+
+  // the hand's path over the whole episode (3D view only)
+  const pts = [], step = Math.max(1, Math.ceil(n / 400));
+  for (let i = 0; i < n; i += step) { pose(R, m, i, true); pts.push(R.tip.getWorldPosition(new THREE.Vector3())); }
+  R.trail = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color: 0xd4b98a, transparent: true, opacity: 0.75}));
+  scene.add(R.trail);
+  pose(R, m, 0);
+  return R;
 }
-function fk(m, q, bx) {   // fingertip position, the same maths as the Python IK
-  const {h0, l1, l2, l3} = m.arm, r = x => x * Math.PI / 180;
+
+function armTip(arm, q) {   // the recorded arm's fingertip: reach forward and height (same maths as the Python IK)
+  const {h0, l1, l2, l3} = arm, r = x => x * Math.PI / 180;
   let a = r(q[1]), x = l1 * Math.sin(a), y = h0 + l1 * Math.cos(a);
   a += r(q[2]); x += l2 * Math.sin(a); y += l2 * Math.cos(a);
   a += r(q[3]); x += l3 * Math.sin(a); y += l3 * Math.cos(a);
-  const p = r(q[0]);
-  return new THREE.Vector3(x * Math.cos(p), y, -x * Math.sin(p) - bx);
+  return {r: x, h: y};
 }
-function pose(R, m, f) {   // f = fractional sample index
+function pose(R, m, f, armOnly = false) {   // f = fractional sample index
   const S = m.streams, n = S.q.length, i = clamp(Math.floor(f), 0, n - 1), j = Math.min(n - 1, i + 1), a = clamp(f - i, 0, 1);
   const q = S.q[i].map((v, k) => v + (S.q[j][k] - v) * a), bx = S.base[i][0] + (S.base[j][0] - S.base[i][0]) * a;
-  const d = x => x * Math.PI / 180;
+  const nz = (v, [lo, hi]) => hi - lo < 1e-6 ? 0.5 : (v - lo) / (hi - lo);
+  const D = Math.PI / 180;
   R.root.position.z = -bx;
-  R.pan.rotation.y = d(q[0]); R.shoulder.rotation.z = -d(q[1]); R.elbow.rotation.z = -d(q[2]); R.wrist.rotation.z = -d(q[3]); R.roll.rotation.y = d(q[4]);
-  const open = 0.006 + 0.03 * q[5] / 100;
-  R.jawA.position.x = open; R.jawB.position.x = -open;
-  const u = f / (n - 1);
+  // right arm: the humanoid's hand follows the recorded fingertip path (2-link IK in the arm's plane)
+  const ti = R.tips[i], tj = R.tips[j];
+  const reach = nz(ti.r + (tj.r - ti.r) * a, R.tipRange[0]), height = nz(ti.h + (tj.h - ti.h) * a, R.tipRange[1]);
+  const fwd = 0.26 + 0.24 * reach, down = 0.50 - 0.30 * height;          // grasp point relative to the shoulder
+  const dist = Math.min(Math.hypot(fwd, down), R.L1 + R.L2 - 0.01);
+  const bend = Math.acos(clamp((dist * dist - R.L1 * R.L1 - R.L2 * R.L2) / (2 * R.L1 * R.L2), -1, 1));
+  const lift = Math.atan2(fwd, down) - Math.atan2(R.L2 * Math.sin(bend), R.L1 + R.L2 * Math.cos(bend));
+  R.sh.rotation.set(-lift, 0, (nz(q[0], R.ranges[0]) - 0.5) * 16 * D);   // shoulder_pan swings the arm out a little
+  R.el.rotation.set(-bend, 0, 0);
+  R.hand.rotation.set(0, (nz(q[4], R.ranges[1]) - 0.5) * 60 * D, 0);   // wrist_roll
+  // left arm relaxed, breathing
+  const t = f / R.hz;
+  R.shL.rotation.x = -(5 + 3 * Math.sin(t * 0.9)) * D; R.elL.rotation.x = -(14 + 4 * Math.sin(t * 0.9 + 1)) * D;
   R.scene.updateMatrixWorld(true);
   const tipW = R.tip.getWorldPosition(new THREE.Vector3());
-  if (!R.placePos) {   // where the part is set down: the fingertip at the end of the holding window
-    const k = Math.round(R.holding[1] * (n - 1));
-    R.placePos = fk(m, S.q[k], S.base[k][0]); R.placePos.y = m.streams.scene.part_h;
-  }
+  if (armOnly) return {q, bx, tipW};
+  // the head looks toward the hand (half way), the cameras look where the robot works
+  R.head.quaternion.copy(R.headRest); R.head.updateMatrixWorld(true);
+  const look = new THREE.Object3D(); R.head.parent.add(look); look.position.copy(R.head.position); look.lookAt(tipW);
+  R.head.quaternion.copy(R.headRest).slerp(look.quaternion, 0.5); R.head.parent.remove(look);
+  R.scene.updateMatrixWorld(true);
+  R.headCam.lookAt(tipW.clone().lerp(R.placePos || tipW, 0.2));
+  R.wristCam.lookAt(R.hand.localToWorld(new THREE.Vector3(0, -0.45, 0.08)));
+  const u = f / (n - 1);
   if (u < R.holding[0]) R.part.position.copy(R.pickPos);
-  else if (u <= R.holding[1]) { R.part.position.copy(tipW); R.part.rotation.y = d(q[0] + q[4]); }
+  else if (u <= R.holding[1]) { R.part.position.copy(tipW); R.part.rotation.y = (q[0] + q[4]) * D; }
   else R.part.position.copy(R.placePos);
   return {q, bx, tipW};
 }
@@ -1801,21 +1869,31 @@ function fitCanvas(canvas, ctx) {
 
 /* ------------------------------------------------------------------ the viewer */
 let current = null;
-async function open(id, {token, api, esc}) {
+// open(id): full-screen overlay over the page (Data Collection).
+// open(id, {mount, episodes, onPick}): embedded in an element (the Activity tab), with an episode picker.
+async function open(id, {token, api, esc, mount = null, episodes = [], onPick = null}) {
   if (current) current.close();
   const root = document.createElement("div");
-  root.className = "epv"; root.tabIndex = -1;
-  root.innerHTML = `<div class="epv-head"><button class="epv-btn" data-close title="Back to episodes (Esc)">←</button>
-      <div style="min-width:0"><div class="t">${esc(id)}</div><div class="s">Loading episode…</div></div><div class="epv-x"><button class="epv-btn" data-close title="Close">✕</button></div></div>
+  root.className = mount ? "epv embedded" : "epv"; root.tabIndex = -1;
+  const picker = mount ? `<select class="epv-pick" title="Choose an episode">${episodes.map(e =>
+      `<option value="${esc(e.id)}" ${e.id === id ? "selected" : ""}>${esc(e.label)}</option>`).join("")}</select>` : "";
+  root.innerHTML = `<div class="epv-head">${mount ? `<div class="epv-brand">Starforge · Activity</div>`
+        : `<button class="epv-btn" data-close title="Back to episodes (Esc)">←</button>`}
+      <div class="epv-title" style="min-width:0"><div class="t">${esc(id)}</div><div class="s">Loading episode…</div></div>
+      <div class="epv-x">${picker}${mount ? `<button class="epv-fs" data-fs title="Full screen (F)">⛶ <span>Full screen</span></button>`
+        : `<button class="epv-btn" data-close title="Close">✕</button>`}</div></div>
     <div class="epv-grid"><div class="epv-load">Loading episode…</div></div><div class="epv-bar"></div>`;
-  document.body.appendChild(root); document.body.style.overflow = "hidden"; root.focus();
+  if (mount) { mount.innerHTML = ""; mount.appendChild(root); }
+  else { document.body.appendChild(root); document.body.style.overflow = "hidden"; root.focus(); }
   const cleanups = [];
   const close = () => {
     cleanups.forEach(f => { try { f(); } catch (e) {} });
-    root.remove(); document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    root.remove(); if (!mount) document.body.style.overflow = "";
+    if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
     if (current && current.root === root) current = null;
   };
-  current = {root, close};
+  current = {root, close, id, embedded: !!mount};
+  if (mount && onPick) root.querySelector(".epv-pick").onchange = e => onPick(e.target.value);
   root.addEventListener("click", e => { if (e.target.closest("[data-close]")) close(); });
 
   let m;
@@ -1829,11 +1907,15 @@ async function open(id, {token, api, esc}) {
   const phaseAt = t => { let p = S.events[0]; for (const e of S.events) if (e.t_ms <= t) p = e; return p; };
   const view = {layout: "both", overlay: true, expanded: null};
 
-  root.querySelector(".epv-head > div").innerHTML = `<div class="t">${esc(m.id)} · ${esc(m.skill.name)}</div>
+  root.querySelector(".epv-title").innerHTML = `<div class="t">${esc(m.id)} · ${esc(m.skill.name)}</div>
     <div class="s">${esc(m.robot.name)} (${esc(m.robot.id)}) · ${esc(m.robot.model)} · ${new Date(m.created * 1000).toLocaleString()} · ${fmtClock(dur)} · ${m.frames} frames @ ${HZ} Hz${m.source === "simulated" ? " · simulated recording" : ""}</div>`;
   root.querySelector(".epv-x").insertAdjacentHTML("afterbegin", `<span class="chip">${m.ok ? "✓ success" : "✕ failed"}</span>`);
-  const grid = root.querySelector(".epv-grid"); grid.innerHTML = "";
-  const R = buildScene(m);
+  const grid = root.querySelector(".epv-grid");
+  let R;
+  try { R = await buildScene(m); }
+  catch (e) { grid.innerHTML = `<div class="epv-load">Could not load the robot model: ${esc(String(e.message || e))}</div>`; return; }
+  if (!root.isConnected) return;
+  grid.innerHTML = "";
 
   // 1. cameras ------------------------------------------------------------------
   const p1 = panel(1, "cameras", "Robot cameras", "what the robot sees");
@@ -1886,7 +1968,7 @@ async function open(id, {token, api, esc}) {
   grid.appendChild(p1.el);
 
   // 2. robot model ----------------------------------------------------------------
-  const p2 = panel(2, "robot", "Robot model", `${m.robot.model} · joint states`);
+  const p2 = panel(2, "robot", "Robot model", "Humanoid v1.1 · replaying the recorded joints");
   p2.el.style.gridColumn = "span 4";
   const roboCanvas = document.createElement("canvas"); roboCanvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;cursor:grab";
   p2.body.appendChild(roboCanvas);
@@ -1895,10 +1977,10 @@ async function open(id, {token, api, esc}) {
   p2.body.appendChild(phaseTag);
   const roboR = new THREE.WebGLRenderer({canvas: roboCanvas, antialias: true});
   cleanups.push(() => { roboR.dispose(); roboR.forceContextLoss(); });
-  const orbit = new THREE.PerspectiveCamera(40, 1, 0.01, 20);
+  const orbit = new THREE.PerspectiveCamera(38, 1, 0.02, 60);
   const drive = m.streams.scene.place.base_x || 0;
-  const look = new THREE.Vector3(0.05, 0.1, -drive / 2);
-  orbit.position.set(0.75, 0.55 + drive * 0.15, 0.7 + drive * 0.3);
+  const look = new THREE.Vector3(0.25, 0.9, -drive / 2);
+  orbit.position.set(2.6, 1.7, 2.2 + drive * 0.5);
   const controls = new OrbitControls(orbit, roboCanvas); controls.target.copy(look); controls.enableDamping = true; controls.update();
   let follow = false;
   view.trail = true;
@@ -1908,7 +1990,7 @@ async function open(id, {token, api, esc}) {
     const r = roboCanvas.getBoundingClientRect(); if (!r.width || !r.height) return;
     sizeRenderer(roboR, r.width, r.height);
     orbit.aspect = r.width / r.height; orbit.updateProjectionMatrix();
-    if (follow) { const tz = R.root.position.z; controls.target.set(0.05, 0.1, tz); }
+    if (follow) { const tz = R.root.position.z; controls.target.set(0.25, 0.9, tz); }
     controls.update(); roboR.render(R.scene, orbit);
   };
   grid.appendChild(p2.el);
@@ -1937,7 +2019,7 @@ async function open(id, {token, api, esc}) {
     return out;
   })();
   const rows = [["Head camera", `${m.frames} frames`, "frames"], ["Wrist camera", `${m.frames} frames`, "frames"],
-    ["Joints", "mean speed", "line", series.speed, "#5aa9f8"], ["Gripper", "opening %", "line", series.grip, "#8b80f9"],
+    ["Joints", "mean speed", "line", series.speed, "#5aa9f8"], ["Gripper", "opening %", "line", series.grip, "#d4b98a"],
     ["Wrist F/T", "6-axis · |F| N", "line", series.force, "#f0b429"], ["Tactile", `2 × ${m.taxels}×${m.taxels} taxels`, "heat", series.tact]]
     .concat(m.streams.scene.mobile ? [["Base", "speed m/s", "line", series.base, "#4cc38a"]] : [])
     .concat([["Microphone", `${m.audio.rate / 1000} kHz mono`, "span"], ["Events", `${S.events.length}`, "events"]]);
@@ -1953,9 +2035,9 @@ async function open(id, {token, api, esc}) {
       rows.forEach(([label, sub, kind, data, col], k) => {
         const y = k * rh, top = y + 4, h = rh - 8;
         if (k % 2) { c.fillStyle = "rgba(255,255,255,.025)"; c.fillRect(0, y, W, rh); }
-        c.fillStyle = "#e8e9f0"; c.font = "600 11px system-ui,sans-serif"; c.fillText(label, 8, y + rh / 2 - 1);
-        c.fillStyle = "#8d92a6"; c.font = "9.5px ui-monospace,monospace"; c.fillText(sub, 8, y + rh / 2 + 10);
-        if (kind === "frames") { c.fillStyle = "rgba(139,128,249,.55)"; c.fillRect(LBL, top + h * 0.25, W - LBL, h * 0.5); }
+        c.fillStyle = "#e8e2d6"; c.font = "600 11px system-ui,sans-serif"; c.fillText(label, 8, y + rh / 2 - 1);
+        c.fillStyle = "#9a8e7c"; c.font = "9.5px ui-monospace,monospace"; c.fillText(sub, 8, y + rh / 2 + 10);
+        if (kind === "frames") { c.fillStyle = "rgba(212,185,138,.55)"; c.fillRect(LBL, top + h * 0.25, W - LBL, h * 0.5); }
         else if (kind === "line") {
           const max = Math.max(1e-6, ...data); c.strokeStyle = col; c.lineWidth = 1.3; c.beginPath();
           data.forEach((v, b) => { const px = LBL + (b + 0.5) / data.length * (W - LBL), py = top + h - v / max * h; b ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke();
@@ -1963,14 +2045,14 @@ async function open(id, {token, api, esc}) {
           const max = Math.max(1e-6, ...data);
           data.forEach((v, b) => { c.fillStyle = heat(v / max); c.fillRect(LBL + b / data.length * (W - LBL), top + h * 0.15, (W - LBL) / data.length + 0.5, h * 0.7); });
         } else if (kind === "span") { c.fillStyle = "rgba(90,169,248,.5)"; c.fillRect(X(m.audio.start_ms), top + h * 0.3, X(m.audio.duration_ms) - X(m.audio.start_ms), h * 0.4); }
-        else if (kind === "events") { c.fillStyle = "#e8e9f0"; S.events.forEach(e => c.fillRect(X(e.t_ms) - 0.5, top, 1.5, h)); }
+        else if (kind === "events") { c.fillStyle = "#e8e2d6"; S.events.forEach(e => c.fillRect(X(e.t_ms) - 0.5, top, 1.5, h)); }
       });
       const step = [1, 2, 5, 10, 15, 30, 60].map(s => s * 1000).find(s => dur / s * 60 < W - LBL) || 120000;
       c.fillStyle = "rgba(255,255,255,.07)"; for (let ms = 0; ms <= dur; ms += step) c.fillRect(X(ms), 0, 1, H);
     }
     tlctx.setTransform(1, 0, 0, 1, 0, 0); tlctx.clearRect(0, 0, tlCanvas.width, tlCanvas.height); tlctx.drawImage(tlBase, 0, 0);
     tlctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const x = X(clock.t); tlctx.fillStyle = "#8b80f9"; tlctx.fillRect(x - 1, 0, 2, H);
+    const x = X(clock.t); tlctx.fillStyle = "#d4b98a"; tlctx.fillRect(x - 1, 0, 2, H);
     tlctx.beginPath(); tlctx.moveTo(x - 5, 0); tlctx.lineTo(x + 5, 0); tlctx.lineTo(x, 6); tlctx.fill();
   };
   const tlMs = e => { const r = tlCanvas.getBoundingClientRect(), x = e.clientX - r.left; return {x, ms: clamp((x - LBL) / (r.width - LBL), 0, 1) * dur, inPlot: x >= LBL}; };
@@ -1993,9 +2075,9 @@ async function open(id, {token, api, esc}) {
     p4.body.innerHTML = `<table class="vtab"><thead><tr><th>#</th><th>Joint</th><th>Position</th><th>${unit === "deg" ? "°/s" : "rad/s"}</th><th>Effort N·m</th><th>Δ start</th><th style="text-align:left">Range</th></tr></thead><tbody>
       ${m.joints.map((j, k) => { const pos = clamp((q[k] - j.min) / (j.max - j.min), 0, 1);
         const vel = k === 5 ? `${qd[k].toFixed(0)}%/s` : unit === "deg" ? qd[k].toFixed(0) : (qd[k] * Math.PI / 180).toFixed(2);
-        return `<tr><td class="n">${k}</td><td class="name"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;background:${Math.abs(qd[k]) > 2 ? "#4cc38a" : "#555a6e"}"></span>${j.name}</td>
-          <td>${cv(q[k], k)}</td><td style="color:${Math.abs(qd[k]) > 90 ? "#8b80f9" : ""}">${vel}</td><td>${ef[k].toFixed(3)}</td><td class="n">${k === 5 ? "—" : (q[k] - S.q[0][k]).toFixed(1) + "°"}</td>
-          <td><div class="rng"><i style="left:calc(${pos * 100}% - 1px);background:${pos < 0.05 || pos > 0.95 ? "#f2605b" : "#8b80f9"}"></i></div></td></tr>`; }).join("")}</tbody></table>
+        return `<tr><td class="n">${k}</td><td class="name"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;background:${Math.abs(qd[k]) > 2 ? "#4cc38a" : "#5c5446"}"></span>${j.name}</td>
+          <td>${cv(q[k], k)}</td><td style="color:${Math.abs(qd[k]) > 90 ? "#d4b98a" : ""}">${vel}</td><td>${ef[k].toFixed(3)}</td><td class="n">${k === 5 ? "—" : (q[k] - S.q[0][k]).toFixed(1) + "°"}</td>
+          <td><div class="rng"><i style="left:calc(${pos * 100}% - 1px);background:${pos < 0.05 || pos > 0.95 ? "#f2605b" : "#d4b98a"}"></i></div></td></tr>`; }).join("")}</tbody></table>
       <div class="v-note">${unit === "deg" ? "Degrees" : "Radians"} as commanded by the policy and read back from the servos. Range = position within the joint's limits (red near a limit).</div>`;
   };
   grid.appendChild(p4.el);
@@ -2010,11 +2092,11 @@ async function open(id, {token, api, esc}) {
     const f = S.ft[i], T = m.taxels, holding = i / (N - 1) > R.holding[0] && i / (N - 1) < R.holding[1];
     const bar = (v, max, col) => { const p = clamp(v / max, -1, 1) * 50; return `<div class="bar"><i style="left:${p < 0 ? 50 + p : 50}%;width:${Math.abs(p)}%;background:${col}"></i></div>`; };
     const pad = k => `<div class="pad"><div class="cap">${k ? "Right" : "Left"} fingertip</div>${Array.from({length: T}, (_, y) => `<div class="row">${Array.from({length: T}, (_, x) => {
-      const v = S.tactile[i][k * T * T + y * T + x], l = v / tmax; return `<span style="background:${heat(l)};color:${l > 0.55 ? "#140a02" : "#cfd2de"}">${(v * 10).toFixed(0)}</span>`; }).join("")}</div>`).join("")}</div>`;
+      const v = S.tactile[i][k * T * T + y * T + x], l = v / tmax; return `<span style="background:${heat(l)};color:${l > 0.55 ? "#140a02" : "#d8cfbf"}">${(v * 10).toFixed(0)}</span>`; }).join("")}</div>`).join("")}</div>`;
     p5.body.innerHTML = `<div class="ft">${[["Fx", f[0], 6, "N"], ["Fy", f[1], 6, "N"], ["Fz", f[2], 6, "N"], ["Tx", f[3], 0.08, "N·m"], ["Ty", f[4], 0.08, "N·m"], ["Tz", f[5], 0.08, "N·m"]]
       .map(([l, v, mx, u], k) => `<span class="lbl">${l}</span>${bar(v, mx, k < 3 ? "#f0b429" : "#5aa9f8")}<span class="val">${v.toFixed(k < 3 ? 2 : 3)}</span>`).join("")}</div>
       <div class="pads">${pad(0)}${pad(1)}<div class="grip"><div>Gripper<b>${S.gripper[i].toFixed(0)}% open</b></div>
-        <div>State<b style="color:${holding ? "#4cc38a" : "#8d92a6"}">${holding ? "Holding" : "Empty"}</b></div><div>Part<b>${(m.streams.scene.mass_kg * 1000).toFixed(0)} g</b></div></div></div>
+        <div>State<b style="color:${holding ? "#4cc38a" : "#9a8e7c"}">${holding ? "Holding" : "Empty"}</b></div><div>Part<b>${(m.streams.scene.mass_kg * 1000).toFixed(0)} g</b></div></div></div>
       <div class="v-note">Force/torque at the wrist (− Fz = load pulling down). Pads: pressure per taxel, shaded against the peak in this episode.</div>`;
   };
   grid.appendChild(p5.el);
@@ -2064,7 +2146,7 @@ async function open(id, {token, api, esc}) {
     const px = clock.t / dur * W;
     for (let x = 0; x < W; x++) { const v = peaks[Math.floor(x / W * peaks.length)], h = Math.max(1, v * (H - 10));
       mctx.fillStyle = x < px ? "#5aa9f8" : "rgba(90,169,248,.35)"; mctx.fillRect(x, H / 2 - h / 2, 1, h); }
-    mctx.fillStyle = "#8b80f9"; mctx.fillRect(px - 1, 0, 2, H);
+    mctx.fillStyle = "#d4b98a"; mctx.fillRect(px - 1, 0, 2, H);
     const s = Math.floor(clock.t / 1000 * m.audio.rate); let sum = 0, c = 0;
     for (let i = Math.max(0, s - 800); i < Math.min(pcm.length, s + 800); i++, c++) sum += pcm[i] * pcm[i];
     const rms = c ? Math.sqrt(sum / c) / 32768 : 0, dB = rms ? 20 * Math.log10(rms) : -90;
@@ -2115,6 +2197,12 @@ async function open(id, {token, api, esc}) {
   const stepFrame = d => { clock.playing = false; clock.seek((Math.round(clock.t / 1000 * HZ) + d) * 1000 / HZ); };
   const setRate = r => { clock.rate = r; speedBtn.textContent = `${r}×`; };
   const fullscreen = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen && root.requestFullscreen().catch(() => {});
+  const fsBtn = root.querySelector("[data-fs]");
+  if (fsBtn) {
+    fsBtn.onclick = fullscreen;
+    const onFs = () => { fsBtn.querySelector("span").textContent = document.fullscreenElement === root ? "Exit full screen" : "Full screen"; };
+    document.addEventListener("fullscreenchange", onFs); cleanups.push(() => document.removeEventListener("fullscreenchange", onFs));
+  }
   const toggleOverlay = () => { view.overlay = !view.overlay; overlaySeg.set(view.overlay ? "on" : "off"); barOverlay.classList.toggle("on", view.overlay); };
   bar.addEventListener("click", e => {
     const b = e.target.closest("[data-k]"); if (!b) return;
@@ -2139,9 +2227,9 @@ async function open(id, {token, api, esc}) {
   bar.addEventListener("click", e => { const s = e.target.closest("[data-speed]"); if (s) { setRate(Number(s.dataset.speed)); s.parentElement.remove(); } });
 
   const onKey = e => {
-    if (!root.isConnected || e.target.closest("input,select,textarea")) return;
+    if (!root.isConnected || !root.offsetParent && document.fullscreenElement !== root || (e.target.closest && e.target.closest("input,select,textarea"))) return;
     const k = e.key;
-    if (k === "Escape") { if (view.expanded) { view.expanded.querySelector("[data-expand]").click(); } else if (!document.fullscreenElement) close(); e.preventDefault(); return; }
+    if (k === "Escape") { if (view.expanded) { view.expanded.querySelector("[data-expand]").click(); } else if (!document.fullscreenElement && !mount) close(); e.preventDefault(); return; }
     if (k === " " || k === "k" || k === "K") { if (k === " " || clock.playing) clock.toggle(); }
     else if (k === "ArrowLeft") clock.seek(clock.t - (e.shiftKey ? 1000 : 5000));
     else if (k === "ArrowRight") clock.seek(clock.t + (e.shiftKey ? 1000 : 5000));
@@ -2178,7 +2266,7 @@ async function open(id, {token, api, esc}) {
   drawJoints(0); drawTactile(0);
   clock.playing = true;
 }
-window.EpisodeViewer = {open, close: () => current && current.close()};
+window.EpisodeViewer = {open, close: () => current && current.close(), current: () => current};
 window.dispatchEvent(new Event("viewer-ready"));
 </script>
 

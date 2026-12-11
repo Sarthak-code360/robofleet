@@ -112,7 +112,9 @@ def dashboard_html() -> str:
     return resources.files(__package__).joinpath("dashboard.html").read_text(encoding="utf-8")
 
 
-def make_server(factory: Factory, host: str = "127.0.0.1", port: int = 8080, token: str | None = None) -> ThreadingHTTPServer:
+def make_server(factory: Factory, host: str = "127.0.0.1", port: int = 8080, token: str | None = None,
+                reload: bool = False) -> ThreadingHTTPServer:
+    """``reload=True`` re-reads dashboard.html on every page load (for frontend work: edit, then refresh)."""
     page = dashboard_html()
 
     class Handler(BaseHTTPRequestHandler):
@@ -163,7 +165,7 @@ def make_server(factory: Factory, host: str = "127.0.0.1", port: int = 8080, tok
             parsed = urllib.parse.urlsplit(self.path)
             path, query = parsed.path, urllib.parse.parse_qs(parsed.query)
             if method == "GET" and path in {"/", "/index.html"}:
-                return self._send(200, page, "text/html; charset=utf-8")
+                return self._send(200, dashboard_html() if reload else page, "text/html; charset=utf-8")
             if method == "GET" and path.startswith("/static/"):
                 return self._static(path[len("/static/"):])
             for m, pattern, name in ROUTES:

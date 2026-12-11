@@ -176,7 +176,7 @@ def cmd_factory_serve(args) -> None:
     except ImportError as e:
         _stop(f"{e}\n   Or run with --simulate-machines to use simulated printers.")
     try:  # open the port before anything starts, so a busy port gives a clear message instead of a traceback
-        httpd = make_server(factory, args.host, args.port, args.token)
+        httpd = make_server(factory, args.host, args.port, args.token, reload=args.reload)
     except OSError as e:
         if e.errno != errno.EADDRINUSE:
             raise
@@ -302,6 +302,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--config", type=Path, required=True, help="factory file, e.g. examples/rocket_factory/factory.json")
     sp.add_argument("--simulate-machines", action="store_true", help="use simulated printers instead of real ones")
     sp.add_argument("--simulate-robots", action="store_true", help="bring every robot in the factory file online as a simulated robot")
+    sp.add_argument("--reload", action="store_true", help="re-read the dashboard page on every browser refresh (frontend work)")
     sp.add_argument("--offline", action="store_true", help="no model: keyword matching + rule-based dispatch")
     sp.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to accept robots on the network")
     sp.add_argument("--port", type=int, default=8080)

@@ -177,74 +177,83 @@
   "robots": [
     {
       "id": "RBT-001",
-      "name": "SO-101 Robotic Arm",
-      "kind": "robotic_arm",
-      "model": "SO-101",
+      "name": "Humanoid 01",
+      "kind": "humanoid",
+      "model": "Humanoid v1.1",
       "home_zone": "Final Assembly",
-      "payload_kg": 0.2
+      "payload_kg": 5
     },
     {
       "id": "RBT-002",
-      "name": "Cargo Rover 02",
-      "kind": "mobile_manipulator",
+      "name": "Humanoid 02",
+      "kind": "humanoid",
       "home_zone": "Robot Park",
-      "payload_kg": 25
+      "payload_kg": 5,
+      "model": "Humanoid v1.1"
     },
     {
       "id": "RBT-003",
-      "name": "Cargo Rover 03",
-      "kind": "mobile_manipulator",
+      "name": "Humanoid 03",
+      "kind": "humanoid",
       "home_zone": "Robot Park",
-      "payload_kg": 25
+      "payload_kg": 5,
+      "model": "Humanoid v1.1"
     },
     {
       "id": "RBT-004",
-      "name": "Cargo Rover 04",
-      "kind": "mobile_manipulator",
+      "name": "Humanoid 04",
+      "kind": "humanoid",
       "home_zone": "Robot Park",
-      "payload_kg": 25
+      "payload_kg": 5,
+      "model": "Humanoid v1.1"
     },
     {
       "id": "RBT-005",
-      "name": "Cargo Rover 05",
-      "kind": "mobile_manipulator",
+      "name": "Humanoid 05",
+      "kind": "humanoid",
       "home_zone": "Raw Materials",
-      "payload_kg": 25
+      "payload_kg": 5,
+      "model": "Humanoid v1.1"
     },
     {
       "id": "RBT-006",
-      "name": "Cargo Rover 06",
-      "kind": "mobile_manipulator",
+      "name": "Humanoid 06",
+      "kind": "humanoid",
       "home_zone": "Print Bay",
-      "payload_kg": 25
+      "payload_kg": 5,
+      "model": "Humanoid v1.1"
     },
     {
       "id": "RBT-007",
-      "name": "Cargo Rover 07",
-      "kind": "mobile_manipulator",
+      "name": "Humanoid 07",
+      "kind": "humanoid",
       "home_zone": "CNC Machining",
-      "payload_kg": 25
+      "payload_kg": 5,
+      "model": "Humanoid v1.1"
     },
     {
       "id": "RBT-008",
-      "name": "Cargo Rover 08",
-      "kind": "mobile_manipulator",
+      "name": "Humanoid 08",
+      "kind": "humanoid",
       "home_zone": "Welding Bay",
-      "payload_kg": 25
+      "payload_kg": 5,
+      "model": "Humanoid v1.1"
     },
     {
       "id": "RBT-009",
-      "name": "Cargo Rover 09",
-      "kind": "mobile_manipulator",
+      "name": "Humanoid 09",
+      "kind": "humanoid",
       "home_zone": "Composite Shop",
-      "payload_kg": 25
+      "payload_kg": 5,
+      "model": "Humanoid v1.1"
     },
     {
       "id": "RBT-010",
-      "name": "Cargo Rover 10",
-      "kind": "mobile_manipulator",
+      "name": "Humanoid 10",
+      "kind": "humanoid",
       "home_zone": "Shipping Dock",
-      "payload_kg": 25
+      "payload_kg": 5,
+      "model": "Humanoid v1.1"
     }
   ]
 }
