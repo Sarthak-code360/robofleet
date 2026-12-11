@@ -5,25 +5,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-11
+
 ### Added
 
+- **Activity** tab: the full-screen robot episode viewer as a page of its own, in the Starforge Dashboard look
+  (near-black and sand, Bebas / Barlow / Space Mono, grid background): a header with an episode picker and Full
+  screen, the seven-panel wall and the player bar. It opens on the newest episode.
+- The robot in the viewer is the **Humanoid v1.1** (`static/models/humanoid.glb`, converted from the CAD export
+  with `scripts/humanoid_to_glb.py`, split into head, upper arms, forearms and hands on joints). Its right hand
+  follows the recorded fingertip path (2-link IK), the head turns toward the hand, the head and wrist cameras are
+  mounted on it, and the pick and place tables sit where its hand reaches.
+- The example fleet is ten Humanoid v1.1 robots ("Humanoid 01–10"); episodes name the humanoid model.
+- `robofleet factory serve --reload`: re-reads the dashboard page on every browser refresh (frontend work).
 - Live printer camera (Bambu Lab A1 / A1 mini / P1, LAN mode, port 6000): `robofleet.printers.camera.BambuCamera`
   reads the JPEG stream only while someone is watching. `GET /api/machines/<id>/camera.jpg` returns the newest
   picture. The Overview shows a camera panel with the printer's state, job, progress, time left and temperatures,
   and the camera is also in Settings → Machines → the printer. Set `"camera": false` on a machine to turn it off.
-
-### Fixed
-
-- Production progress now moves while a part is being made. It used to stay at 0% and jump to 100% when the part
-  was delivered. A part counts its machine's progress (up to 90%), 95% while waiting for a robot, and 100% when
-  delivered. The run panel shows a "Now" column ("Printing 38% · 1 min left"), and the time remaining uses the
-  printer's own estimate when everything left is already on a machine. Machines report this through
-  `job_progress()`, without extra network calls.
-
-## [0.9.0] - 2026-11-19
-
-### Added
-
 - Machine catalog (`robofleet/factory/catalog.py`): 30 stationary machine types (3D and resin printers, CNC
   mill, router and lathe, lathe, drill, grinder, wire EDM, saw, CO2 and fiber lasers, plasma, waterjet, shear,
   press brake, presses, injection moulding, vacuum former, composite cell, spot welder, welding robot, pick-and-place,
@@ -41,6 +39,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Production progress now moves while a part is being made. It used to stay at 0% and jump to 100% when the part
+  was delivered. A part counts its machine's progress (up to 90%), 95% while waiting for a robot, and 100% when
+  delivered. The run panel shows a "Now" column ("Printing 38% · 1 min left"), and the time remaining uses the
+  printer's own estimate when everything left is already on a machine. Machines report this through
+  `job_progress()`, without extra network calls.
 - `.gitignore` ignored `src/robofleet/factory/static/three/build/`, so the 3D viewer was missing from the repository.
 
 ## [0.8.0] - 2026-11-18

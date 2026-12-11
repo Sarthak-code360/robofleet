@@ -16,3 +16,6 @@ __pycache__/
 *.jpg
 *.png
 .DS_Store
+
+# design mockups kept locally
+/*.webp
